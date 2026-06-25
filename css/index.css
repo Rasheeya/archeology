@@ -2,8 +2,8 @@
 .hero {
   height: 90vh;
   min-height: 600px;
-  background: linear-gradient(rgba(10, 12, 14, 0.4), rgba(10, 12, 14, 0.85)), 
-              url('../assets/hero-archaeology.webp') no-repeat center center/cover;
+  background: linear-gradient(rgba(10, 12, 14, 0.4), rgba(10, 12, 14, 0.85)),
+    url('../assets/hero-archaeology.webp') no-repeat center center/cover;
   display: flex;
   align-items: center;
   position: relative;
@@ -318,22 +318,30 @@
 }
 
 @media (max-width: 768px) {
-  .hero-content h1 {
-    font-size: 2.5rem;
+  .hero {
+    padding-top: 120px;
   }
-  
+
+  .hero-content h1 {
+    font-size: 1.5rem;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
   }
-  
+
   .stat-card {
     border-right: none;
     border-bottom: 1px solid rgba(217, 171, 85, 0.1);
     padding-bottom: 1rem;
   }
-  
-  .stat-card:nth-child(3), .stat-card:last-child {
+
+  .stat-card:nth-child(3),
+  .stat-card:last-child {
     border-bottom: none;
     padding-bottom: 0;
     padding-top: 1rem;
@@ -342,22 +350,22 @@
   .excavations-grid {
     grid-template-columns: 1fr;
   }
-  
+
   .timeline::after {
     left: 31px;
   }
-  
+
   .timeline-item {
     width: 100%;
     padding-left: 70px;
     padding-right: 25px;
   }
-  
+
   .timeline-item::after {
     left: 22px;
     top: 30px;
   }
-  
+
   .right {
     left: 0%;
   }

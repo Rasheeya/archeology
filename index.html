@@ -1,226 +1,271 @@
 <!DOCTYPE html>
 
 <html lang="en">
+
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Archaios - Digging Deeper Into Antiquity</title>
-<meta content="Archaios is an advanced archaeological research institute. Discover active digs, historical timelines, and join interactive virtual excavations." name="description"/>
-<link href="css/main.css" rel="stylesheet"/>
-<link href="css/index.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Stackly - Digging Deeper Into Antiquity</title>
+    <meta
+        content="Stackly is an advanced archaeological research institute. Discover active digs, historical timelines, and join interactive virtual excavations."
+        name="description" />
+    <link href="css/main.css?v=2" rel="stylesheet" />
+    <link href="css/index.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
 </head>
+
 <body>
-<!-- Navbar -->
-<header class="navbar">
-<div class="nav-container">
-<a class="nav-logo" href="index.html">
-<img alt="Archaios" src="assets/logo.webp"/>
-</a>
-<ul class="nav-menu">
-<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-<li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
-<li class="nav-item"><a class="nav-link" href="demos.html">Virtual Dig</a></li>
-<li class="nav-item"><a class="nav-link" href="blog.html">Journal</a></li>
-<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-</ul>
-<div class="nav-actions"></div>
-<button aria-label="Toggle Menu" class="nav-toggle">
-<span></span>
-<span></span>
-<span></span>
-</button>
-</div>
-</header>
-<!-- Hero Section -->
-<section class="hero">
-<div class="hero-content container">
-<h1 class="fade-in">Unearthing The <span class="highlight">Strata</span> of Time</h1>
-<p class="fade-in">Archaios combines state-of-the-art LiDAR scanning with classical excavation to discover, restore, and preserve the monuments of ancient civilizations.</p>
-<div class="hero-btns fade-in delay-200">
-<a class="btn btn-primary animate-pulse" href="demos.html">Start Virtual Dig</a>
-<a class="btn btn-secondary" href="about.html">Explore Research</a>
-</div>
-</div>
-</section>
-<!-- Stats Floating Grid Section -->
-<section class="stats-section">
-<div class="container">
-<div class="stats-grid fade-in animate-float">
-<div class="stat-card fade-in delay-100">
-<div class="stat-num">4,820+</div>
-<div class="stat-label">Artifacts Cataloged</div>
-</div>
-<div class="stat-card fade-in delay-200">
-<div class="stat-num">14</div>
-<div class="stat-label">Active Expeditions</div>
-</div>
-<div class="stat-card fade-in delay-300">
-<div class="stat-num">89%</div>
-<div class="stat-label">LiDAR Detail Accuracy</div>
-</div>
-<div class="stat-card fade-in delay-400">
-<div class="stat-num">35</div>
-<div class="stat-label">Heritage Partnerships</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Featured Excavations -->
-<section class="excavations">
-<div class="container">
-<h2>Active Field Excavations</h2>
-<p class="section-subtitle">Our team is currently on the ground at these key archaeological sites. Log in to track daily excavation diaries.</p>
-<div class="excavations-grid">
-<!-- Site 1 -->
-<div class="excavation-card glass-card fade-in delay-100">
-<div class="card-img-wrapper">
-<img alt="Petra Temple Tomb" src="assets/web_img_e359a4d9.webp"/>
-<span class="card-badge bg-active">Active</span>
-</div>
-<div class="card-body">
-<h3>Petra: The Subterranean Chambers</h3>
-<p class="card-location">Wadi Musa, Jordan</p>
-<p>Uncovering a secondary tomb layer discovered via subterranean ground-penetrating radar underneath the main Treasury courtyard.</p>
-<div class="card-meta">
-<span><strong>Team:</strong> 32 Researchers</span>
-<span><strong>Era:</strong> Nabataean</span>
-</div>
-<a class="btn-text" href="services.html">Read Expedition Details →</a>
-</div>
-</div>
-<!-- Site 2 -->
-<div class="excavation-card glass-card fade-in delay-200">
-<div class="card-img-wrapper">
-<img alt="Roman Pompeii" src="assets/web_img_4bcb6ed2.webp"/>
-<span class="card-badge bg-active">Active</span>
-</div>
-<div class="card-body">
-<h3>Pompeii: Regio V Excavation</h3>
-<p class="card-location">Naples, Italy</p>
-<p>Exploring the newly mapped thermal baths and frescoes along the north border of the unexcavated sector.</p>
-<div class="card-meta">
-<span><strong>Team:</strong> 18 Archaeologists</span>
-<span><strong>Era:</strong> Roman Empire</span>
-</div>
-<a class="btn-text" href="services.html">Read Expedition Details →</a>
-</div>
-</div>
-<!-- Site 3 -->
-<div class="excavation-card glass-card fade-in delay-300">
-<div class="card-img-wrapper">
-<img alt="Mayan Tikal Ruins" src="assets/web_img_41c26c89.webp"/>
-<span class="card-badge bg-pending">Under Mapping</span>
-</div>
-<div class="card-body">
-<h3>Tikal: Hidden Plaza LIDAR</h3>
-<p class="card-location">Petén, Guatemala</p>
-<p>Confirming structures detected by aerial laser scanning under dense jungle canopy, verifying a large civic plaza.</p>
-<div class="card-meta">
-<span><strong>Team:</strong> 12 Researchers</span>
-<span><strong>Era:</strong> Classic Maya</span>
-</div>
-<a class="btn-text" href="services.html">Read Expedition Details →</a>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Interactive Timeline Section -->
-<section class="timeline-section">
-<div class="container">
-<h2>The Timeline of Discoveries</h2>
-<p class="section-subtitle">A brief overview of breakthroughs made by Archaios field directors over the past decade.</p>
-<div class="timeline">
-<div class="timeline-item left fade-in">
-<div class="timeline-content glass-card">
-<span class="timeline-date">2025</span>
-<h3>Mayan Citadel LiDAR Scanning</h3>
-<p>Discovered a massive 60,000-structure layout under the jungle canopy in northern Guatemala, redefining Tikal's urbanization estimates.</p>
-</div>
-</div>
-<div class="timeline-item right fade-in">
-<div class="timeline-content glass-card">
-<span class="timeline-date">2023</span>
-<h3>Pompeii Regio V Fresco Excavation</h3>
-<p>Unearthed the famous 'Leda and the Swan' fresco in an ancient residential bedroom, capturing vibrant 2,000-year-old colors.</p>
-</div>
-</div>
-<div class="timeline-item left fade-in">
-<div class="timeline-content glass-card">
-<span class="timeline-date">2020</span>
-<h3>Nabataean Tombs Ground Scanning</h3>
-<p>Mapped unknown chambers 15 meters below Petra's main sand paths, discovering pottery fragments dating back to 100 BCE.</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Final CTA -->
-<section class="cta-section">
-<div class="container fade-in">
-<div class="cta-card">
-<h2>Become a Digital Excavator</h2>
-<p>Support our research by joining as a virtual member. Access live cameras, review 3D scanned artifacts, and fund excavation grids.</p>
-<a class="btn btn-primary" href="signup.html">Join the Initiative</a>
-</div>
-</div>
-</section>
-<!-- Footer -->
-<footer class="footer">
-<div class="container">
-<div class="footer-grid">
-<div class="footer-col footer-about">
-<h4>Archaios Institute</h4>
-<p>A digital heritage and active research institute dedicated to unearthing historical secrets and restoring architectural landmarks worldwide.</p>
-<div class="footer-socials">
-<a aria-label="Instagram" href="404.html">
-<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
-</a>
-<a aria-label="X" href="404.html">
-<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg>
-</a>
-<a aria-label="LinkedIn" href="404.html">
-<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect height="12" width="4" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-</a>
-<a aria-label="YouTube" href="404.html">
-<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
-</a>
-</div>
-</div>
-<div class="footer-col">
-<h4>Explore</h4>
-<ul class="footer-links">
-<li><a href="index.html">Home</a></li>
-<li><a href="about.html">About Us</a></li>
-<li><a href="services.html">Services</a></li>
-<li><a href="demos.html">Interactive Demos</a></li>
-</ul>
-</div>
-<div class="footer-col">
-<h4>Resources</h4>
-<ul class="footer-links">
-<li><a href="blog.html">Journal</a></li>
-<li><a href="contact.html">Contact Us</a></li>
-<li><a href="login.html">Researcher Login</a></li>
-<li><a href="signup.html">Join Initiative</a></li>
-</ul>
-</div>
-<div class="footer-col footer-newsletter">
-<h4>Research Journal</h4>
-<p>Subscribe to receive quarterly field reports and excavation bulletins.</p>
-<form class="newsletter-form">
-<input class="newsletter-input" placeholder="researcher@university.edu" required="" type="email"/>
-<button class="newsletter-btn" type="submit">Join</button>
-</form>
-</div>
-</div>
-<div class="footer-bottom">
-<p>© 2026 Archaios Institute. All rights reserved. Registered heritage organization.</p>
-</div>
-</div>
-</footer>
-<script src="js/main.js"></script>
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a class="nav-logo" href="index.html">
+                <img alt="Stackly" src="assets/logo.webp" />
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="demos.html">Virtual Dig</a></li>
+                <li class="nav-item"><a class="nav-link" href="blog.html">Journal</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                <li class="nav-item">
+                    <div class="nav-actions"></div>
+                </li>
+            </ul>
+            <button aria-label="Toggle Menu" class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content container">
+            <h1 class="fade-in">Unearthing The <span class="highlight">Strata</span> of Time</h1>
+            <p class="fade-in">Stackly combines state-of-the-art LiDAR scanning with classical excavation to discover,
+                restore, and preserve the monuments of ancient civilizations.</p>
+            <div class="hero-btns fade-in delay-200">
+                <a class="btn btn-primary animate-pulse" href="404.html">Start Virtual Dig</a>
+                <a class="btn btn-secondary" href="404.html">Explore Research</a>
+            </div>
+        </div>
+    </section>
+    <!-- Stats Floating Grid Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid fade-in animate-float">
+                <div class="stat-card fade-in delay-100">
+                    <div class="stat-num">4,820+</div>
+                    <div class="stat-label">Artifacts Cataloged</div>
+                </div>
+                <div class="stat-card fade-in delay-200">
+                    <div class="stat-num">14</div>
+                    <div class="stat-label">Active Expeditions</div>
+                </div>
+                <div class="stat-card fade-in delay-300">
+                    <div class="stat-num">89%</div>
+                    <div class="stat-label">LiDAR Detail Accuracy</div>
+                </div>
+                <div class="stat-card fade-in delay-400">
+                    <div class="stat-num">35</div>
+                    <div class="stat-label">Heritage Partnerships</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Featured Excavations -->
+    <section class="excavations">
+        <div class="container">
+            <h2>Active Field Excavations</h2>
+            <p class="section-subtitle">Our team is currently on the ground at these key archaeological sites. Log in to
+                track daily excavation diaries.</p>
+            <div class="excavations-grid">
+                <!-- Site 1 -->
+                <div class="excavation-card glass-card fade-in delay-100">
+                    <div class="card-img-wrapper">
+                        <img alt="Petra Temple Tomb" src="assets/web_img_e359a4d9.webp" />
+                        <span class="card-badge bg-active">Active</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Petra: The Subterranean Chambers</h3>
+                        <p class="card-location">Wadi Musa, Jordan</p>
+                        <p>Uncovering a secondary tomb layer discovered via subterranean ground-penetrating radar
+                            underneath the main Treasury courtyard.</p>
+                        <div class="card-meta">
+                            <span><strong>Team:</strong> 32 Researchers</span>
+                            <span><strong>Era:</strong> Nabataean</span>
+                        </div>
+                        <a class="btn-text" href="404.html">Read Expedition Details →</a>
+                    </div>
+                </div>
+                <!-- Site 2 -->
+                <div class="excavation-card glass-card fade-in delay-200">
+                    <div class="card-img-wrapper">
+                        <img alt="Roman Pompeii" src="assets/web_img_4bcb6ed2.webp" />
+                        <span class="card-badge bg-active">Active</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Pompeii: Regio V Excavation</h3>
+                        <p class="card-location">Naples, Italy</p>
+                        <p>Exploring the newly mapped thermal baths and frescoes along the north border of the
+                            unexcavated sector.</p>
+                        <div class="card-meta">
+                            <span><strong>Team:</strong> 18 Archaeologists</span>
+                            <span><strong>Era:</strong> Roman Empire</span>
+                        </div>
+                        <a class="btn-text" href="404.html">Read Expedition Details →</a>
+                    </div>
+                </div>
+                <!-- Site 3 -->
+                <div class="excavation-card glass-card fade-in delay-300">
+                    <div class="card-img-wrapper">
+                        <img alt="Mayan Tikal Ruins" src="assets/web_img_41c26c89.webp" />
+                        <span class="card-badge bg-pending">Under Mapping</span>
+                    </div>
+                    <div class="card-body">
+                        <h3>Tikal: Hidden Plaza LIDAR</h3>
+                        <p class="card-location">Petén, Guatemala</p>
+                        <p>Confirming structures detected by aerial laser scanning under dense jungle canopy, verifying
+                            a large civic plaza.</p>
+                        <div class="card-meta">
+                            <span><strong>Team:</strong> 12 Researchers</span>
+                            <span><strong>Era:</strong> Classic Maya</span>
+                        </div>
+                        <a class="btn-text" href="404.html">Read Expedition Details →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Interactive Timeline Section -->
+    <section class="timeline-section">
+        <div class="container">
+            <h2>The Timeline of Discoveries</h2>
+            <p class="section-subtitle">A brief overview of breakthroughs made by Stackly field directors over the past
+                decade.</p>
+            <div class="timeline">
+                <div class="timeline-item left fade-in">
+                    <div class="timeline-content glass-card">
+                        <span class="timeline-date">2025</span>
+                        <h3>Mayan Citadel LiDAR Scanning</h3>
+                        <p>Discovered a massive 60,000-structure layout under the jungle canopy in northern Guatemala,
+                            redefining Tikal's urbanization estimates.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right fade-in">
+                    <div class="timeline-content glass-card">
+                        <span class="timeline-date">2023</span>
+                        <h3>Pompeii Regio V Fresco Excavation</h3>
+                        <p>Unearthed the famous 'Leda and the Swan' fresco in an ancient residential bedroom, capturing
+                            vibrant 2,000-year-old colors.</p>
+                    </div>
+                </div>
+                <div class="timeline-item left fade-in">
+                    <div class="timeline-content glass-card">
+                        <span class="timeline-date">2020</span>
+                        <h3>Nabataean Tombs Ground Scanning</h3>
+                        <p>Mapped unknown chambers 15 meters below Petra's main sand paths, discovering pottery
+                            fragments dating back to 100 BCE.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Final CTA -->
+    <section class="cta-section">
+        <div class="container fade-in">
+            <div class="cta-card">
+                <h2>Become a Digital Excavator</h2>
+                <p>Support our research by joining as a virtual member. Access live cameras, review 3D scanned
+                    artifacts, and fund excavation grids.</p>
+                <a class="btn btn-primary" href="404.html">Join the Initiative</a>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-about">
+                    <h4>Stackly Institute</h4>
+                    <p>A digital heritage and active research institute dedicated to unearthing historical secrets and
+                        restoring architectural landmarks worldwide.</p>
+                    <div class="footer-socials">
+                        <a aria-label="Instagram" href="404.html">
+                            <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                            </svg>
+                        </a>
+                        <a aria-label="X" href="404.html">
+                            <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 4l11.733 16h4.267l-11.733 -16z"></path>
+                                <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path>
+                            </svg>
+                        </a>
+                        <a aria-label="LinkedIn" href="404.html">
+                            <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z">
+                                </path>
+                                <rect height="12" width="4" x="2" y="9"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                        <a aria-label="YouTube" href="404.html">
+                            <svg fill="none" height="16" stroke="currentColor" stroke-linecap="round"
+                                stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z">
+                                </path>
+                                <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="demos.html">Interactive Demos</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="blog.html">Journal</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                        <li><a href="login.html">Researcher Login</a></li>
+                        <li><a href="signup.html">Join Initiative</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col footer-newsletter">
+                    <h4>Research Journal</h4>
+                    <p>Subscribe to receive quarterly field reports and excavation bulletins.</p>
+                    <form class="newsletter-form">
+                        <input class="newsletter-input" placeholder="researcher@university.edu" required=""
+                            type="email" />
+                        <button class="newsletter-btn" type="submit">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Stackly Institute. All rights reserved. Registered heritage organization.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="js/main.js"></script>
 </body>
+
 </html>

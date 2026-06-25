@@ -54,6 +54,53 @@ document.addEventListener('DOMContentLoaded', () => {
   setupDynamicNav();
   setupNewsletter();
 
+  // --- 4.5 Animated Counter for Stats ---
+  const statNums = document.querySelectorAll('.stat-num, .stat-card .value');
+  const animateCounter = (el) => {
+    const text = el.innerText;
+    const numMatch = text.match(/[\d,]+/);
+    if (!numMatch) return;
+    
+    const targetStr = numMatch[0];
+    const targetNum = parseInt(targetStr.replace(/,/g, ''), 10);
+    if (isNaN(targetNum) || targetNum === 0) return;
+
+    const prefix = text.substring(0, numMatch.index);
+    const suffix = text.substring(numMatch.index + targetStr.length);
+    
+    let startTime = null;
+    const duration = 2000;
+    
+    const step = (timestamp) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const easeProgress = progress * (2 - progress); // easeOutQuad
+      
+      const currentNum = Math.floor(easeProgress * targetNum);
+      const displayNum = targetStr.includes(',') ? currentNum.toLocaleString() : currentNum;
+      
+      el.innerText = `${prefix}${displayNum}${suffix}`;
+      
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      } else {
+        el.innerText = text;
+      }
+    };
+    window.requestAnimationFrame(step);
+  };
+
+  const counterObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  statNums.forEach(elem => counterObserver.observe(elem));
+
   // --- 5. Password Toggle ---
   document.querySelectorAll('.toggle-password').forEach(button => {
     button.addEventListener('click', function() {
@@ -127,10 +174,28 @@ function setupDynamicNav() {
   
   if (!navActions) return;
 
-  // Always show "Login", login.html handles the redirect if already logged in.
-  navActions.innerHTML = `
-    <a href="login.html" class="btn btn-secondary" style="padding: 0.5rem 1.25rem; font-size: 0.75rem;">Login</a>
-  `;
+  const currentUser = getCurrentUser();
+  if (currentUser) {
+    const dashboardUrl = currentUser.role === 'admin' ? 'admin-dashboard.html' : 'user-dashboard.html';
+    navActions.innerHTML = `
+      <a href="${dashboardUrl}" class="btn btn-primary" style="padding: 0.5rem 1.25rem; font-size: 0.75rem;">Dashboard</a>
+      <a href="#" id="nav-logout" class="btn btn-secondary" style="padding: 0.5rem 1.25rem; font-size: 0.75rem; margin-left: 0.5rem;">Logout</a>
+    `;
+    
+    // Add logout listener
+    const logoutBtn = document.getElementById('nav-logout');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        localStorage.removeItem('currentUser');
+        window.location.reload();
+      });
+    }
+  } else {
+    navActions.innerHTML = `
+      <a href="login.html" class="btn btn-secondary" style="padding: 0.5rem 1.25rem; font-size: 0.75rem;">Login</a>
+    `;
+  }
 }
 
 // Simple newsletter subscription simulation
@@ -149,12 +214,14 @@ function setupNewsletter() {
 }
 
 // Utility to active class highlighters based on URL
-const currentPath = window.location.pathname.split("/").pop() || "index.html";
-document.querySelectorAll('.nav-item').forEach(li => {
-  const a = li.querySelector('a');
-  if (a && a.getAttribute('href') === currentPath) {
-    li.classList.add('active');
-  } else {
-    li.classList.remove('active');
-  }
+document.addEventListener('DOMContentLoaded', () => {
+  const currentPath = window.location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll('.nav-item').forEach(li => {
+    const a = li.querySelector('a');
+    if (a && a.getAttribute('href') === currentPath) {
+      li.classList.add('active');
+    } else {
+      li.classList.remove('active');
+    }
+  });
 });

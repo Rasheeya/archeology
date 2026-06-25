@@ -30,7 +30,7 @@ body.defence-theme {
 .def-app-container {
   display: flex;
   height: 100vh;
-  width: 100vw;
+  width: 100%;
 }
 
 /* Sidebar */
@@ -210,6 +210,7 @@ body.defence-theme {
   display: flex;
   flex-direction: column;
   height: 100vh;
+  min-width: 0;
 }
 
 .def-header {
@@ -306,9 +307,11 @@ body.defence-theme {
   flex: 1;
   padding: 25px;
   overflow-y: auto;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
   gap: 20px;
+  min-width: 0;
 }
 
 /* Controls */

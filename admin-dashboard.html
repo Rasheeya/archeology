@@ -1,610 +1,768 @@
 <!DOCTYPE html>
 
 <html lang="en">
+
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Dashboard - Archaios Institute</title>
-<meta content="Director administration dashboard for tracking research sites, grants, user accounts, and artifact data visualizations." name="description"/>
-<link href="css/main.css" rel="stylesheet"/>
-<link href="css/dashboard-layout.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Dashboard - Stackly Institute</title>
+  <meta
+    content="Director administration dashboard for tracking research sites, grants, user accounts, and artifact data visualizations."
+    name="description" />
+  <link href="css/main.css" rel="stylesheet" />
+  <link href="css/dashboard-layout.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
 </head>
+
 <body>
-<div class="app-container">
-<!-- SIDEBAR -->
-<aside class="app-sidebar">
-<div class="sidebar-header">
-<a class="nav-logo" href="index.html">
-<img alt="stackly" src="assets/logo.webp" style="width: 150px;"/>
-</a>
-</div>
-<nav class="sidebar-nav">
-<a class="sidebar-link active" data-target="section-dashboard" href="#">
-<svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+  <div class="app-container">
+    <!-- SIDEBAR -->
+    <aside class="app-sidebar">
+      <div class="sidebar-header">
+        <a class="nav-logo" href="index.html">
+          <img alt="stackly" src="assets/logo.webp" style="width: 150px;" />
+        </a>
+      </div>
+      <nav class="sidebar-nav">
+        <a class="sidebar-link active" data-target="section-dashboard" href="#">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"
+              stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
           Dashboard
         </a>
-<a class="sidebar-link" data-target="section-artifact-catalog" href="#">
-<svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <a class="sidebar-link" data-target="section-artifact-catalog" href="#">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"
+              stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
           Artifact Catalog
         </a>
-<a class="sidebar-link" data-target="section-field-teams" href="#">
-<svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <a class="sidebar-link" data-target="section-field-teams" href="#">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"
+              stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
           Field Teams
         </a>
-<a class="sidebar-link" data-target="section-journal" href="#">
-<svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <a class="sidebar-link" data-target="section-journal" href="#">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"
+              stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
           Journal
         </a>
-<a class="sidebar-link" data-target="section-settings" href="#">
-<svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <a class="sidebar-link" data-target="section-settings" href="#">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
           Settings
         </a>
-<a class="sidebar-link" href="#" id="sidebar-logout" style="color: #ef4444;">
-<svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+        <a class="sidebar-link" href="#" id="sidebar-logout" style="color: #ef4444;">
+          <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"
+              stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
           Log Out
         </a>
-</nav>
-</aside>
-<!-- MAIN APP -->
-<main class="app-main">
-<!-- TOP HEADER -->
-<header class="app-header">
-<div class="header-left">
-<button class="mobile-toggle" aria-label="Toggle Menu" id="admin-mobile-toggle">
-<span></span><span></span><span></span>
-</button>
-<img src="assets/logo.webp" alt="Archaios Logo" class="mobile-header-logo" />
-<div>
-<h1 class="page-title">Dashboard</h1>
-<p class="page-subtitle">Overview of archaeological projects, discoveries, and research insights.</p>
-</div>
-</div>
-<div class="header-right">
-<div class="search-bar">
-<svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-<input placeholder="Search sites, artifacts, reports..." type="text"/>
-</div>
-<div class="notification-bell">
-<svg fill="none" stroke="currentColor" stroke-width="1.5" style="width:20px;height:20px;" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-<span class="badge">3</span>
-</div>
-<div class="user-profile">
-<img alt="Dr. Jones" src="assets/web_img_b7119856.webp"/>
-<div class="user-info">
-<span class="name">Dr. Evelyn Carter</span>
-<span class="role">Lead Archaeologist</span>
-</div>
-<svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-</div>
-<div class="date-picker">
-<svg fill="none" stroke="currentColor" stroke-width="1.5" style="width:16px;height:16px;" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </nav>
+    </aside>
+    <!-- MAIN APP -->
+    <main class="app-main">
+      <!-- TOP HEADER -->
+      <header class="app-header">
+        <div class="header-left">
+          <button class="mobile-toggle" aria-label="Toggle Menu" id="admin-mobile-toggle">
+            <span></span><span></span><span></span>
+          </button>
+          <img src="assets/logo.webp" alt="Stackly Logo" class="mobile-header-logo" />
+          <div>
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-subtitle">Overview of archaeological projects, discoveries, and research insights.</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="search-bar">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
+                stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <input placeholder="Search sites, artifacts, reports..." type="text" />
+          </div>
+          <div class="notification-bell">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" style="width:20px;height:20px;"
+              viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0"
+                stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span class="badge">3</span>
+          </div>
+          <div class="user-profile">
+            <img alt="Dr. Jones" src="assets/web_img_b7119856.webp" />
+            <div class="user-info">
+              <span class="name">Dr. Evelyn Carter</span>
+              <span class="role">Lead Archaeologist</span>
+            </div>
+            <svg fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg">
+              <path d="M19.5 8.25l-7.5 7.5-7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <div class="date-picker">
+            <svg fill="none" stroke="currentColor" stroke-width="1.5" style="width:16px;height:16px;"
+              viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"
+                stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
             May 20 - May 26, 2025
-            <svg fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.5 8.25l-7.5 7.5-7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-</div>
-</div>
-</header>
-<!-- DASHBOARD GRID -->
-<div class="dashboard-scroll-area" id="section-dashboard">
-<!-- 1. TOP STATS ROW -->
-<div class="stats-grid">
-<div class="stat-card">
-<div class="stat-icon">
-<svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-</div>
-<div class="stat-data">
-<span class="label">Active Excavations</span>
-<span class="value">14</span>
-<span class="trend">+2 <span>this week</span></span>
-</div>
-</div>
-<div class="stat-card">
-<div class="stat-icon">
-<svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-</div>
-<div class="stat-data">
-<span class="label">Artifacts Cataloged</span>
-<span class="value">4,820+</span>
-<span class="trend">+128 <span>this week</span></span>
-</div>
-</div>
-<div class="stat-card">
-<div class="stat-icon">
-<svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.5 3.75H6A2.25 2.25 0 003.75 6v1.5M16.5 3.75H18A2.25 2.25 0 0120.25 6v1.5m0 9V18A2.25 2.25 0 0118 20.25h-1.5m-9 0H6A2.25 2.25 0 013.75 18v-1.5M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-</div>
-<div class="stat-data">
-<span class="label">LiDAR Scans</span>
-<span class="value">89%</span>
-<span class="trend">+5% <span>this week</span></span>
-</div>
-</div>
-<div class="stat-card">
-<div class="stat-icon">
-<svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-</div>
-<div class="stat-data">
-<span class="label">Research Reports</span>
-<span class="value">35</span>
-<span class="trend">+3 <span>this week</span></span>
-</div>
-</div>
-<div class="stat-card">
-<div class="stat-icon">
-<svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" stroke-linecap="round" stroke-linejoin="round"></path></svg>
-</div>
-<div class="stat-data">
-<span class="label">Heritage Partnerships</span>
-<span class="value">12</span>
-<span class="trend">+1 <span>this week</span></span>
-</div>
-</div>
-</div>
-<!-- 2. MIDDLE ROW -->
-<div class="middle-row">
-<!-- Excavation Progress -->
-<div class="widget-panel">
-<div class="widget-header">
-<h3>Excavation Progress</h3>
-<a href="404.html">View all</a>
-</div>
-<div class="progress-list">
-<div class="progress-item">
-<img alt="Roman Forum" class="progress-img" src="assets/web_img_1de5b487.webp"/>
-<div class="progress-info">
-<h4>Roman Forum North</h4>
-<p>Rome, Italy</p>
-<div class="progress-bar-container"><div class="progress-bar" style="width: 72%;"></div></div>
-</div>
-<div class="progress-percent">72%</div>
-</div>
-<div class="progress-item">
-<img alt="Alexandria Harbor" class="progress-img" src="assets/web_img_d5ab3082.webp"/>
-<div class="progress-info">
-<h4>Alexandria Harbor</h4>
-<p>Alexandria, Egypt</p>
-<div class="progress-bar-container"><div class="progress-bar" style="width: 58%;"></div></div>
-</div>
-<div class="progress-percent">58%</div>
-</div>
-<div class="progress-item">
-<img alt="Angkor Wat" class="progress-img" src="assets/web_img_595857f5.webp"/>
-<div class="progress-info">
-<h4>Angkor Wat Environs</h4>
-<p>Siem Reap, Cambodia</p>
-<div class="progress-bar-container"><div class="progress-bar" style="width: 41%;"></div></div>
-</div>
-<div class="progress-percent">41%</div>
-</div>
-<div class="progress-item">
-<img alt="Machu Picchu" class="progress-img" src="assets/web_img_28355104.webp"/>
-<div class="progress-info">
-<h4>Machu Picchu Terraces</h4>
-<p>Cusco, Peru</p>
-<div class="progress-bar-container"><div class="progress-bar" style="width: 65%;"></div></div>
-</div>
-<div class="progress-percent">65%</div>
-</div>
-</div>
-</div>
-<!-- Site Map Overview -->
-<div class="widget-panel map-widget">
-<h3 class="map-header">Site Map Overview</h3>
-<img alt="Map" class="map-bg" src="assets/web_img_41c26c89.webp"/>
-<div class="map-overlay-card">
-<div>
-<h4>Active Sites</h4>
-<p>14</p>
-</div>
-<button class="map-btn" onclick="window.location.href='404.html';">View Map</button>
-</div>
-<div class="map-controls">
-<button onclick="window.location.href='404.html';">+</button>
-<button onclick="window.location.href='404.html';">-</button>
-<button onclick="window.location.href='404.html';">⤢</button>
-</div>
-</div>
-<!-- Recent Discoveries -->
-<div class="widget-panel">
-<div class="widget-header">
-<h3>Recent Discoveries</h3>
-<a href="404.html">View all</a>
-</div>
-<div class="discovery-list">
-<div class="discovery-item">
-<img alt="Coin" class="discovery-img" src="assets/web_img_0f18d5d8.webp"/>
-<div class="discovery-info">
-<h4>Roman Bronze Coin</h4>
-<p>Roman Forum North, Italy</p>
-</div>
-<div class="discovery-meta">
-<p>May 26, 2025</p>
-<span class="tag">Coin</span>
-</div>
-</div>
-<div class="discovery-item">
-<img alt="Sculpture" class="discovery-img" src="assets/web_img_15612f55.webp"/>
-<div class="discovery-info">
-<h4>Ancient Marble Fragment</h4>
-<p>Alexandria Harbor, Egypt</p>
-</div>
-<div class="discovery-meta">
-<p>May 24, 2025</p>
-<span class="tag">Sculpture</span>
-</div>
-</div>
-<div class="discovery-item">
-<img alt="Pottery" class="discovery-img" src="assets/web_img_19aa6080.webp"/>
-<div class="discovery-info">
-<h4>Ceramic Vessel</h4>
-<p>Angkor Wat Environs, Cambodia</p>
-</div>
-<div class="discovery-meta">
-<p>May 22, 2025</p>
-<span class="tag">Pottery</span>
-</div>
-</div>
-<div class="discovery-item">
-<img alt="Ornament" class="discovery-img" src="assets/web_img_823200cc.webp"/>
-<div class="discovery-info">
-<h4>Gold Ornament</h4>
-<p>Machu Picchu Terraces, Peru</p>
-</div>
-<div class="discovery-meta">
-<p>May 20, 2025</p>
-<span class="tag">Ornament</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- 3. BOTTOM ROW -->
-<div class="bottom-row">
-<!-- Artifact Catalog Table -->
-<div class="widget-panel">
-<div class="widget-header">
-<h3>Artifact Catalog <small style="color:var(--dash-text-muted); font-size:0.8rem; font-weight:normal;">(Recent)</small></h3>
-<a href="404.html">View all</a>
-</div>
-<table class="catalog-table">
-<thead>
-<tr>
-<th>Artifact ID</th>
-<th>Name</th>
-<th>Site</th>
-<th>Type</th>
-<th>Date Cataloged</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="catalog-id"><img alt="art" src="assets/web_img_0f18d5d8.webp"/> ART-2025-4821</td>
-<td>Roman Bronze Coin</td>
-<td>Roman Forum North</td>
-<td>Coin</td>
-<td>May 26, 2025</td>
-</tr>
-<tr>
-<td class="catalog-id"><img alt="art" src="assets/web_img_15612f55.webp"/> ART-2025-4819</td>
-<td>Marble Fragment</td>
-<td>Alexandria Harbor</td>
-<td>Sculpture</td>
-<td>May 24, 2025</td>
-</tr>
-<tr>
-<td class="catalog-id"><img alt="art" src="assets/web_img_19aa6080.webp"/> ART-2025-4817</td>
-<td>Ceramic Vessel</td>
-<td>Angkor Wat Environs</td>
-<td>Pottery</td>
-<td>May 22, 2025</td>
-</tr>
-<tr>
-<td class="catalog-id"><img alt="art" src="assets/web_img_dbf5f68c.webp"/> ART-2025-4815</td>
-<td>Gold Ornament</td>
-<td>Machu Picchu Terraces</td>
-<td>Ornament</td>
-<td>May 20, 2025</td>
-</tr>
-<tr>
-<td class="catalog-id"><img alt="art" src="assets/web_img_0f18d5d8.webp"/> ART-2025-4813</td>
-<td>Iron Tool</td>
-<td>Roman Forum North</td>
-<td>Tool</td>
-<td>May 18, 2025</td>
-</tr>
-</tbody>
-</table>
-</div>
-<!-- Research Insights -->
-<div class="widget-panel">
-<div class="widget-header">
-<h3>Research Insights</h3>
-<a href="404.html">View report</a>
-</div>
-<div class="insights-body">
-<div class="chart-col">
-<h4>Finds by Type</h4>
-<div class="donut-mockup">
-<div class="donut-circle">
-<span>4,820</span>
-<small>Total</small>
-</div>
-<div class="donut-legend">
-<div class="legend-item"><div class="legend-dot c1"></div> Pottery 1,850 (38%)</div>
-<div class="legend-item"><div class="legend-dot c2"></div> Coins 1,120 (23%)</div>
-<div class="legend-item"><div class="legend-dot c3"></div> Sculptures 920 (19%)</div>
-<div class="legend-item"><div class="legend-dot c4"></div> Tools 610 (13%)</div>
-<div class="legend-item"><div class="legend-dot" style="background:gray;"></div> Ornaments 320 (7%)</div>
-</div>
-</div>
-</div>
-<div class="chart-col">
-<h4>Discoveries Over Time</h4>
-<div class="line-chart-mockup">
-<div class="y-axis">
-<span>2K</span><span>1.5K</span><span>1K</span><span>500</span><span>0</span>
-</div>
-</div>
-<div class="x-axis">
-<span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span>
-</div>
-</div>
-</div>
-</div>
-<!-- Field Teams -->
-<div class="widget-panel">
-<div class="widget-header">
-<h3>Field Teams</h3>
-<a href="404.html">View all</a>
-</div>
-<div class="team-list">
-<div class="team-item">
-<div class="team-avatar">
-<img alt="Evelyn" src="assets/web_img_b7119856.webp"/>
-<div class="online-dot"></div>
-</div>
-<div class="team-info">
-<h4>Dr. Evelyn Carter</h4>
-<p>Lead Archaeologist</p>
-</div>
-<div class="team-loc">Rome, Italy <span></span></div>
-</div>
-<div class="team-item">
-<div class="team-avatar">
-<img alt="Marcus" src="assets/web_img_f06bc35b.webp"/>
-<div class="online-dot"></div>
-</div>
-<div class="team-info">
-<h4>Dr. Marcus Liu</h4>
-<p>Field Director</p>
-</div>
-<div class="team-loc">Alexandria, Egypt <span></span></div>
-</div>
-<div class="team-item">
-<div class="team-avatar">
-<img alt="Sophia" src="assets/web_img_a25bf0fc.webp"/>
-<div class="online-dot"></div>
-</div>
-<div class="team-info">
-<h4>Dr. Sophia Patel</h4>
-<p>Lead Researcher</p>
-</div>
-<div class="team-loc">Siem Reap, Cambodia <span></span></div>
-</div>
-<div class="team-item">
-<div class="team-avatar">
-<img alt="James" src="assets/web_img_e8dd8eab.webp"/>
-<div class="online-dot" style="background:gray;"></div>
-</div>
-<div class="team-info">
-<h4>Dr. James Thornton</h4>
-<p>Senior Archaeologist</p>
-</div>
-<div class="team-loc">Cusco, Peru <span></span></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- ARTIFACT CATALOG SECTION -->
-<div class="dashboard-scroll-area" id="section-artifact-catalog" style="display: none;">
-<div class="widget-panel" style="margin: 24px;">
-<div class="widget-header">
-<h3>Artifact Catalog</h3>
-<button onclick="window.location.href='404.html';" style="padding: 8px 16px; background: var(--accent-orange); color: white; border: none; border-radius: 6px; cursor: pointer;">+ Add Artifact</button>
-</div>
-<div style="margin-top: 20px; display: flex; gap: 15px; margin-bottom: 20px;">
-<input placeholder="Search by ID, name, or site..." style="flex: 1; padding: 10px; border-radius: 6px; border: 1px solid #333; background: rgba(0,0,0,0.2); color: #fff;" type="text"/>
-<select style="padding: 10px; border-radius: 6px; border: 1px solid #333; background: rgba(0,0,0,0.2); color: #fff;">
-<option>All Types</option><option>Pottery</option><option>Coins</option><option>Sculpture</option>
-</select>
-</div>
-<table class="catalog-table">
-<thead>
-<tr>
-<th>Image</th>
-<th>Artifact ID</th>
-<th>Name</th>
-<th>Site</th>
-<th>Type</th>
-<th>Status</th>
-<th>Action</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><img src="assets/web_img_4af1a8a7.webp" style="border-radius:4px; width:40px; height:40px;"/></td>
-<td class="catalog-id">ART-2025-4821</td>
-<td>Roman Bronze Coin</td>
-<td>Roman Forum North</td>
-<td>Coin</td>
-<td><span style="color:#10b981; font-size: 0.85rem; padding: 2px 8px; background: rgba(16,185,129,0.1); border-radius: 12px;">Cataloged</span></td>
-<td><a href="404.html" style="color:var(--accent-orange); font-size: 0.9rem;">View Details</a></td>
-</tr>
-<tr>
-<td><img src="assets/web_img_7bed14e7.webp" style="border-radius:4px; width:40px; height:40px;"/></td>
-<td class="catalog-id">ART-2025-4819</td>
-<td>Marble Fragment</td>
-<td>Alexandria Harbor</td>
-<td>Sculpture</td>
-<td><span style="color:#eab308; font-size: 0.85rem; padding: 2px 8px; background: rgba(234,179,8,0.1); border-radius: 12px;">In Restoration</span></td>
-<td><a href="404.html" style="color:var(--accent-orange); font-size: 0.9rem;">View Details</a></td>
-</tr>
-<tr>
-<td><img src="assets/web_img_b342bc94.webp" style="border-radius:4px; width:40px; height:40px;"/></td>
-<td class="catalog-id">ART-2025-4817</td>
-<td>Ceramic Vessel</td>
-<td>Angkor Wat Environs</td>
-<td>Pottery</td>
-<td><span style="color:#10b981; font-size: 0.85rem; padding: 2px 8px; background: rgba(16,185,129,0.1); border-radius: 12px;">Cataloged</span></td>
-<td><a href="404.html" style="color:var(--accent-orange); font-size: 0.9rem;">View Details</a></td>
-</tr>
-<tr>
-<td><img src="assets/web_img_19aa6080.webp" style="border-radius:4px;"/></td>
-<td class="catalog-id">ART-2025-4815</td>
-<td>Gold Ornament</td>
-<td>Machu Picchu Terraces</td>
-<td>Ornament</td>
-<td><span style="color:#3b82f6; font-size: 0.85rem; padding: 2px 8px; background: rgba(59,130,246,0.1); border-radius: 12px;">Under Analysis</span></td>
-<td><a href="404.html" style="color:var(--accent-orange); font-size: 0.9rem;">View Details</a></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<!-- FIELD TEAMS SECTION -->
-<div class="dashboard-scroll-area" id="section-field-teams" style="display: none;">
-<div class="widget-panel" style="margin: 24px;">
-<div class="widget-header">
-<h3>Active Field Teams</h3>
-<a href="404.html">Deploy New Team</a>
-</div>
-<div class="team-list" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 15px;">
-<!-- Team Card -->
-<div style="background: rgba(0,0,0,0.2); border-radius: 8px; padding: 15px; border: 1px solid #333;">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
-<div class="team-avatar" style="position: relative;">
-<img alt="Evelyn" src="assets/web_img_0f18d5d8.webp" style="border-radius: 50%; width: 50px; height: 50px;"/>
-<div class="online-dot" style="bottom: 0; right: 0;"></div>
-</div>
-<span style="background: rgba(16,185,129,0.1); color: #10b981; padding: 4px 8px; border-radius: 12px; font-size: 0.75rem;">Excavating</span>
-</div>
-<h4 style="margin: 0 0 5px 0; color: #fff;">Alpha Team (Rome)</h4>
-<p style="margin: 0 0 15px 0; font-size: 0.85rem; color: var(--dash-text-muted);">Lead: Dr. Evelyn Carter</p>
-<div style="display: flex; gap: 10px;">
-<button onclick="window.location.href='404.html';" style="flex: 1; padding: 8px; background: var(--accent-orange); color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">Message</button>
-<button onclick="window.location.href='404.html';" style="flex: 1; padding: 8px; background: transparent; color: white; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">View Logs</button>
-</div>
-</div>
-<!-- Team Card -->
-<div style="background: rgba(0,0,0,0.2); border-radius: 8px; padding: 15px; border: 1px solid #333;">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
-<div class="team-avatar" style="position: relative;">
-<img alt="Marcus" src="assets/web_img_15612f55.webp" style="border-radius: 50%; width: 50px; height: 50px;"/>
-<div class="online-dot" style="bottom: 0; right: 0;"></div>
-</div>
-<span style="background: rgba(234,179,8,0.1); color: #eab308; padding: 4px 8px; border-radius: 12px; font-size: 0.75rem;">Surveying</span>
-</div>
-<h4 style="margin: 0 0 5px 0; color: #fff;">Beta Team (Alexandria)</h4>
-<p style="margin: 0 0 15px 0; font-size: 0.85rem; color: var(--dash-text-muted);">Lead: Dr. Marcus Liu</p>
-<div style="display: flex; gap: 10px;">
-<button onclick="window.location.href='404.html';" style="flex: 1; padding: 8px; background: var(--accent-orange); color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">Message</button>
-<button onclick="window.location.href='404.html';" style="flex: 1; padding: 8px; background: transparent; color: white; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">View Logs</button>
-</div>
-</div>
-<!-- Team Card -->
-<div style="background: rgba(0,0,0,0.2); border-radius: 8px; padding: 15px; border: 1px solid #333;">
-<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
-<div class="team-avatar" style="position: relative;">
-<img alt="Sophia" src="assets/web_img_c6804fa2.webp" style="border-radius: 50%; width: 50px; height: 50px;"/>
-<div class="online-dot" style="bottom: 0; right: 0;"></div>
-</div>
-<span style="background: rgba(59,130,246,0.1); color: #3b82f6; padding: 4px 8px; border-radius: 12px; font-size: 0.75rem;">Analyzing Data</span>
-</div>
-<h4 style="margin: 0 0 5px 0; color: #fff;">Gamma Team (Siem Reap)</h4>
-<p style="margin: 0 0 15px 0; font-size: 0.85rem; color: var(--dash-text-muted);">Lead: Dr. Sophia Patel</p>
-<div style="display: flex; gap: 10px;">
-<button onclick="window.location.href='404.html';" style="flex: 1; padding: 8px; background: var(--accent-orange); color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">Message</button>
-<button onclick="window.location.href='404.html';" style="flex: 1; padding: 8px; background: transparent; color: white; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">View Logs</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- JOURNAL SECTION -->
-<div class="dashboard-scroll-area" id="section-journal" style="display: none;">
-<div class="widget-panel" style="margin: 24px;">
-<div class="widget-header">
-<h3>Research Journal</h3>
-<button onclick="window.location.href='404.html';" style="padding: 6px 12px; background: transparent; border: 1px solid var(--accent-orange); color: var(--accent-orange); border-radius: 4px; cursor: pointer;">New Entry</button>
-</div>
-<div style="margin-top: 15px; display: flex; flex-direction: column; gap: 15px;">
-<div style="padding: 15px; border-bottom: 1px solid #333;">
-<div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-<strong style="color: #fff; font-size: 1.1rem;">Stratigraphy Analysis of North Quadrant</strong>
-<span style="color: var(--dash-text-muted); font-size: 0.85rem;">May 26, 2025</span>
-</div>
-<p style="color: var(--dash-text-muted); font-size: 0.95rem; line-height: 1.5; margin: 0 0 10px 0;">Soil composition indicates a sudden deposition layer consistent with historical flooding records from 42 BC. Continuing to excavate deeper layers.</p>
-<div style="display: flex; gap: 10px; align-items: center;">
-<img src="assets/web_img_7bed14e7.webp" style="border-radius: 50%; width: 24px; height: 24px;"/>
-<span style="font-size: 0.85rem; color: #aaa;">Dr. Evelyn Carter</span>
-<span style="font-size: 0.75rem; background: #333; padding: 2px 6px; border-radius: 4px; margin-left: auto;">Field Notes</span>
-</div>
-</div>
-<div style="padding: 15px; border-bottom: 1px solid #333;">
-<div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
-<strong style="color: #fff; font-size: 1.1rem;">Ceramic Dating Results - Alexandria</strong>
-<span style="color: var(--dash-text-muted); font-size: 0.85rem;">May 24, 2025</span>
-</div>
-<p style="color: var(--dash-text-muted); font-size: 0.95rem; line-height: 1.5; margin: 0 0 10px 0;">Thermoluminescence dating confirms the amphorae fragments originate from the early Ptolemaic period. This predates our initial estimates by a century.</p>
-<div style="display: flex; gap: 10px; align-items: center;">
-<img src="assets/web_img_3f150417.webp" style="border-radius: 50%; width: 24px; height: 24px;"/>
-<span style="font-size: 0.85rem; color: #aaa;">Dr. Marcus Liu</span>
-<span style="font-size: 0.75rem; background: #333; padding: 2px 6px; border-radius: 4px; margin-left: auto;">Lab Report</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- SETTINGS SECTION -->
-<div class="dashboard-scroll-area" id="section-settings" style="display: none;">
-<div class="widget-panel" style="margin: 24px;">
-<div class="widget-header">
-<h3>System Settings</h3>
-</div>
-<div style="padding: 20px; display: grid; grid-template-columns: 1fr 2fr; gap: 30px;">
-<div style="border-right: 1px solid #333; padding-right: 20px;">
-<ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;">
-<li style="padding: 10px; background: rgba(255,255,255,0.05); border-radius: 4px; color: #fff; cursor: pointer; border-left: 3px solid var(--accent-orange);">Profile Settings</li>
-<li style="padding: 10px; color: var(--dash-text-muted); cursor: pointer;">Notifications</li>
-<li style="padding: 10px; color: var(--dash-text-muted); cursor: pointer;">User Management</li>
-<li style="padding: 10px; color: var(--dash-text-muted); cursor: pointer;">Data Export</li>
-</ul>
-</div>
-<div>
-<h4 style="margin-top: 0; color: #fff; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 20px;">Profile Information</h4>
-<div style="display: flex; flex-direction: column; gap: 15px; max-width: 400px;">
-<div>
-<label style="display: block; font-size: 0.85rem; color: var(--dash-text-muted); margin-bottom: 5px;">Full Name</label>
-<input style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #444; background: #222; color: #fff;" type="text" value="Dr. Evelyn Carter"/>
-</div>
-<div>
-<label style="display: block; font-size: 0.85rem; color: var(--dash-text-muted); margin-bottom: 5px;">Email Address</label>
-<input style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #444; background: #222; color: #fff;" type="email" value="e.carter@archaios.edu"/>
-</div>
-<div>
-<label style="display: block; font-size: 0.85rem; color: var(--dash-text-muted); margin-bottom: 5px;">Role</label>
-<input disabled="" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #333; background: #1a1a1a; color: #888;" type="text" value="Lead Archaeologist"/>
-</div>
-<button onclick="window.location.href='404.html';" style="padding: 10px; background: var(--accent-orange); color: white; border: none; border-radius: 4px; cursor: pointer; margin-top: 10px; font-weight: 500;">Save Changes</button>
-</div>
-</div>
-</div>
-</div>
-</div>
-</main>
-</div>
-<script src="js/main.js"></script>
-<script>
+            <svg fill="none" stroke="currentColor" stroke-width="2" style="width:12px;height:12px;" viewbox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg">
+              <path d="M19.5 8.25l-7.5 7.5-7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+        </div>
+      </header>
+      <!-- DASHBOARD GRID -->
+      <div class="dashboard-scroll-area" id="section-dashboard">
+        <!-- 1. TOP STATS ROW -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
+                  stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div class="stat-data">
+              <span class="label">Active Excavations</span>
+              <span class="value">14</span>
+              <span class="trend">+2 <span>this week</span></span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z"
+                  stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div class="stat-data">
+              <span class="label">Artifacts Cataloged</span>
+              <span class="value">4,820+</span>
+              <span class="trend">+128 <span>this week</span></span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M7.5 3.75H6A2.25 2.25 0 003.75 6v1.5M16.5 3.75H18A2.25 2.25 0 0120.25 6v1.5m0 9V18A2.25 2.25 0 0118 20.25h-1.5m-9 0H6A2.25 2.25 0 013.75 18v-1.5M15 12a3 3 0 11-6 0 3 3 0 016 0z"
+                  stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div class="stat-data">
+              <span class="label">LiDAR Scans</span>
+              <span class="value">89%</span>
+              <span class="trend">+5% <span>this week</span></span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z"
+                  stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div class="stat-data">
+              <span class="label">Research Reports</span>
+              <span class="value">35</span>
+              <span class="trend">+3 <span>this week</span></span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"
+                  stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+            <div class="stat-data">
+              <span class="label">Heritage Partnerships</span>
+              <span class="value">12</span>
+              <span class="trend">+1 <span>this week</span></span>
+            </div>
+          </div>
+        </div>
+        <!-- 2. MIDDLE ROW -->
+        <div class="middle-row">
+          <!-- Excavation Progress -->
+          <div class="widget-panel">
+            <div class="widget-header">
+              <h3>Excavation Progress</h3>
+              <a href="404.html">View all</a>
+            </div>
+            <div class="progress-list">
+              <div class="progress-item">
+                <img alt="Roman Forum" class="progress-img" src="assets/web_img_1de5b487.webp" />
+                <div class="progress-info">
+                  <h4>Roman Forum North</h4>
+                  <p>Rome, Italy</p>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 72%;"></div>
+                  </div>
+                </div>
+                <div class="progress-percent">72%</div>
+              </div>
+              <div class="progress-item">
+                <img alt="Alexandria Harbor" class="progress-img" src="assets/web_img_d5ab3082.webp" />
+                <div class="progress-info">
+                  <h4>Alexandria Harbor</h4>
+                  <p>Alexandria, Egypt</p>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 58%;"></div>
+                  </div>
+                </div>
+                <div class="progress-percent">58%</div>
+              </div>
+              <div class="progress-item">
+                <img alt="Angkor Wat" class="progress-img" src="assets/web_img_595857f5.webp" />
+                <div class="progress-info">
+                  <h4>Angkor Wat Environs</h4>
+                  <p>Siem Reap, Cambodia</p>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 41%;"></div>
+                  </div>
+                </div>
+                <div class="progress-percent">41%</div>
+              </div>
+              <div class="progress-item">
+                <img alt="Machu Picchu" class="progress-img" src="assets/web_img_28355104.webp" />
+                <div class="progress-info">
+                  <h4>Machu Picchu Terraces</h4>
+                  <p>Cusco, Peru</p>
+                  <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 65%;"></div>
+                  </div>
+                </div>
+                <div class="progress-percent">65%</div>
+              </div>
+            </div>
+          </div>
+          <!-- Site Map Overview -->
+          <div class="widget-panel map-widget">
+            <h3 class="map-header">Site Map Overview</h3>
+            <img alt="Map" class="map-bg" src="assets/web_img_41c26c89.webp" />
+            <div class="map-overlay-card">
+              <div>
+                <h4>Active Sites</h4>
+                <p>14</p>
+              </div>
+              <button class="map-btn" onclick="window.location.href='404.html';">View Map</button>
+            </div>
+            <div class="map-controls">
+              <button onclick="window.location.href='404.html';">+</button>
+              <button onclick="window.location.href='404.html';">-</button>
+              <button onclick="window.location.href='404.html';">⤢</button>
+            </div>
+          </div>
+          <!-- Recent Discoveries -->
+          <div class="widget-panel">
+            <div class="widget-header">
+              <h3>Recent Discoveries</h3>
+              <a href="404.html">View all</a>
+            </div>
+            <div class="discovery-list">
+              <div class="discovery-item">
+                <img alt="Coin" class="discovery-img" src="assets/web_img_0f18d5d8.webp" />
+                <div class="discovery-info">
+                  <h4>Roman Bronze Coin</h4>
+                  <p>Roman Forum North, Italy</p>
+                </div>
+                <div class="discovery-meta">
+                  <p>May 26, 2025</p>
+                  <span class="tag">Coin</span>
+                </div>
+              </div>
+              <div class="discovery-item">
+                <img alt="Sculpture" class="discovery-img" src="assets/web_img_15612f55.webp" />
+                <div class="discovery-info">
+                  <h4>Ancient Marble Fragment</h4>
+                  <p>Alexandria Harbor, Egypt</p>
+                </div>
+                <div class="discovery-meta">
+                  <p>May 24, 2025</p>
+                  <span class="tag">Sculpture</span>
+                </div>
+              </div>
+              <div class="discovery-item">
+                <img alt="Pottery" class="discovery-img" src="assets/web_img_19aa6080.webp" />
+                <div class="discovery-info">
+                  <h4>Ceramic Vessel</h4>
+                  <p>Angkor Wat Environs, Cambodia</p>
+                </div>
+                <div class="discovery-meta">
+                  <p>May 22, 2025</p>
+                  <span class="tag">Pottery</span>
+                </div>
+              </div>
+              <div class="discovery-item">
+                <img alt="Ornament" class="discovery-img" src="assets/web_img_823200cc.webp" />
+                <div class="discovery-info">
+                  <h4>Gold Ornament</h4>
+                  <p>Machu Picchu Terraces, Peru</p>
+                </div>
+                <div class="discovery-meta">
+                  <p>May 20, 2025</p>
+                  <span class="tag">Ornament</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 3. BOTTOM ROW -->
+        <div class="bottom-row">
+          <!-- Artifact Catalog Table -->
+          <div class="widget-panel">
+            <div class="widget-header">
+              <h3>Artifact Catalog <small
+                  style="color:var(--dash-text-muted); font-size:0.8rem; font-weight:normal;">(Recent)</small></h3>
+              <a href="404.html">View all</a>
+            </div>
+            <table class="catalog-table">
+              <thead>
+                <tr>
+                  <th>Artifact ID</th>
+                  <th>Name</th>
+                  <th>Site</th>
+                  <th>Type</th>
+                  <th>Date Cataloged</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="catalog-id"><img alt="art" src="assets/web_img_0f18d5d8.webp" /> ART-2025-4821</td>
+                  <td>Roman Bronze Coin</td>
+                  <td>Roman Forum North</td>
+                  <td>Coin</td>
+                  <td>May 26, 2025</td>
+                </tr>
+                <tr>
+                  <td class="catalog-id"><img alt="art" src="assets/web_img_15612f55.webp" /> ART-2025-4819</td>
+                  <td>Marble Fragment</td>
+                  <td>Alexandria Harbor</td>
+                  <td>Sculpture</td>
+                  <td>May 24, 2025</td>
+                </tr>
+                <tr>
+                  <td class="catalog-id"><img alt="art" src="assets/web_img_19aa6080.webp" /> ART-2025-4817</td>
+                  <td>Ceramic Vessel</td>
+                  <td>Angkor Wat Environs</td>
+                  <td>Pottery</td>
+                  <td>May 22, 2025</td>
+                </tr>
+                <tr>
+                  <td class="catalog-id"><img alt="art" src="assets/web_img_dbf5f68c.webp" /> ART-2025-4815</td>
+                  <td>Gold Ornament</td>
+                  <td>Machu Picchu Terraces</td>
+                  <td>Ornament</td>
+                  <td>May 20, 2025</td>
+                </tr>
+                <tr>
+                  <td class="catalog-id"><img alt="art" src="assets/web_img_0f18d5d8.webp" /> ART-2025-4813</td>
+                  <td>Iron Tool</td>
+                  <td>Roman Forum North</td>
+                  <td>Tool</td>
+                  <td>May 18, 2025</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- Research Insights -->
+          <div class="widget-panel">
+            <div class="widget-header">
+              <h3>Research Insights</h3>
+              <a href="404.html">View report</a>
+            </div>
+            <div class="insights-body">
+              <div class="chart-col">
+                <h4>Finds by Type</h4>
+                <div class="donut-mockup">
+                  <div class="donut-circle">
+                    <span>4,820</span>
+                    <small>Total</small>
+                  </div>
+                  <div class="donut-legend">
+                    <div class="legend-item">
+                      <div class="legend-dot c1"></div> Pottery 1,850 (38%)
+                    </div>
+                    <div class="legend-item">
+                      <div class="legend-dot c2"></div> Coins 1,120 (23%)
+                    </div>
+                    <div class="legend-item">
+                      <div class="legend-dot c3"></div> Sculptures 920 (19%)
+                    </div>
+                    <div class="legend-item">
+                      <div class="legend-dot c4"></div> Tools 610 (13%)
+                    </div>
+                    <div class="legend-item">
+                      <div class="legend-dot" style="background:gray;"></div> Ornaments 320 (7%)
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="chart-col">
+                <h4>Discoveries Over Time</h4>
+                <div class="line-chart-mockup">
+                  <div class="y-axis">
+                    <span>2K</span><span>1.5K</span><span>1K</span><span>500</span><span>0</span>
+                  </div>
+                </div>
+                <div class="x-axis">
+                  <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Field Teams -->
+          <div class="widget-panel">
+            <div class="widget-header">
+              <h3>Field Teams</h3>
+              <a href="404.html">View all</a>
+            </div>
+            <div class="team-list">
+              <div class="team-item">
+                <div class="team-avatar">
+                  <img alt="Evelyn" src="assets/web_img_b7119856.webp" />
+                  <div class="online-dot"></div>
+                </div>
+                <div class="team-info">
+                  <h4>Dr. Evelyn Carter</h4>
+                  <p>Lead Archaeologist</p>
+                </div>
+                <div class="team-loc">Rome, Italy <span></span></div>
+              </div>
+              <div class="team-item">
+                <div class="team-avatar">
+                  <img alt="Marcus" src="assets/web_img_f06bc35b.webp" />
+                  <div class="online-dot"></div>
+                </div>
+                <div class="team-info">
+                  <h4>Dr. Marcus Liu</h4>
+                  <p>Field Director</p>
+                </div>
+                <div class="team-loc">Alexandria, Egypt <span></span></div>
+              </div>
+              <div class="team-item">
+                <div class="team-avatar">
+                  <img alt="Sophia" src="assets/web_img_a25bf0fc.webp" />
+                  <div class="online-dot"></div>
+                </div>
+                <div class="team-info">
+                  <h4>Dr. Sophia Patel</h4>
+                  <p>Lead Researcher</p>
+                </div>
+                <div class="team-loc">Siem Reap, Cambodia <span></span></div>
+              </div>
+              <div class="team-item">
+                <div class="team-avatar">
+                  <img alt="James" src="assets/web_img_e8dd8eab.webp" />
+                  <div class="online-dot" style="background:gray;"></div>
+                </div>
+                <div class="team-info">
+                  <h4>Dr. James Thornton</h4>
+                  <p>Senior Archaeologist</p>
+                </div>
+                <div class="team-loc">Cusco, Peru <span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ARTIFACT CATALOG SECTION -->
+      <div class="dashboard-scroll-area" id="section-artifact-catalog" style="display: none;">
+        <div class="widget-panel" style="margin: 24px;">
+          <div class="widget-header">
+            <h3>Artifact Catalog</h3>
+            <button onclick="window.location.href='404.html';"
+              style="padding: 8px 16px; background: var(--accent-orange); color: white; border: none; border-radius: 6px; cursor: pointer;">+
+              Add Artifact</button>
+          </div>
+          <div style="margin-top: 20px; display: flex; gap: 15px; margin-bottom: 20px;">
+            <input placeholder="Search by ID, name, or site..."
+              style="flex: 1; padding: 10px; border-radius: 6px; border: 1px solid #333; background: rgba(0,0,0,0.2); color: #fff;"
+              type="text" />
+            <select
+              style="padding: 10px; border-radius: 6px; border: 1px solid #333; background: rgba(0,0,0,0.2); color: #fff;">
+              <option>All Types</option>
+              <option>Pottery</option>
+              <option>Coins</option>
+              <option>Sculpture</option>
+            </select>
+          </div>
+          <table class="catalog-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Artifact ID</th>
+                <th>Name</th>
+                <th>Site</th>
+                <th>Type</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><img src="assets/web_img_4af1a8a7.webp" style="border-radius:4px; width:40px; height:40px;" /></td>
+                <td class="catalog-id">ART-2025-4821</td>
+                <td>Roman Bronze Coin</td>
+                <td>Roman Forum North</td>
+                <td>Coin</td>
+                <td><span
+                    style="color:#10b981; font-size: 0.85rem; padding: 2px 8px; background: rgba(16,185,129,0.1); border-radius: 12px;">Cataloged</span>
+                </td>
+                <td><a href="404.html" style="color:var(--accent-orange); font-size: 0.9rem;">View Details</a></td>
+              </tr>
+              <tr>
+                <td><img src="assets/web_img_7bed14e7.webp" style="border-radius:4px; width:40px; height:40px;" /></td>
+                <td class="catalog-id">ART-2025-4819</td>
+                <td>Marble Fragment</td>
+                <td>Alexandria Harbor</td>
+                <td>Sculpture</td>
+                <td><span
+                    style="color:#eab308; font-size: 0.85rem; padding: 2px 8px; background: rgba(234,179,8,0.1); border-radius: 12px;">In
+                    Restoration</span></td>
+                <td><a href="404.html" style="color:var(--accent-orange); font-size: 0.9rem;">View Details</a></td>
+              </tr>
+              <tr>
+                <td><img src="assets/web_img_b342bc94.webp" style="border-radius:4px; width:40px; height:40px;" /></td>
+                <td class="catalog-id">ART-2025-4817</td>
+                <td>Ceramic Vessel</td>
+                <td>Angkor Wat Environs</td>
+                <td>Pottery</td>
+                <td><span
+                    style="color:#10b981; font-size: 0.85rem; padding: 2px 8px; background: rgba(16,185,129,0.1); border-radius: 12px;">Cataloged</span>
+                </td>
+                <td><a href="404.html" style="color:var(--accent-orange); font-size: 0.9rem;">View Details</a></td>
+              </tr>
+              <tr>
+                <td><img src="assets/web_img_19aa6080.webp" style="border-radius:4px;" /></td>
+                <td class="catalog-id">ART-2025-4815</td>
+                <td>Gold Ornament</td>
+                <td>Machu Picchu Terraces</td>
+                <td>Ornament</td>
+                <td><span
+                    style="color:#3b82f6; font-size: 0.85rem; padding: 2px 8px; background: rgba(59,130,246,0.1); border-radius: 12px;">Under
+                    Analysis</span></td>
+                <td><a href="404.html" style="color:var(--accent-orange); font-size: 0.9rem;">View Details</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <!-- FIELD TEAMS SECTION -->
+      <div class="dashboard-scroll-area" id="section-field-teams" style="display: none;">
+        <div class="widget-panel" style="margin: 24px;">
+          <div class="widget-header">
+            <h3>Active Field Teams</h3>
+            <a href="404.html">Deploy New Team</a>
+          </div>
+          <div class="team-list"
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 15px;">
+            <!-- Team Card -->
+            <div style="background: rgba(0,0,0,0.2); border-radius: 8px; padding: 15px; border: 1px solid #333;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                <div class="team-avatar" style="position: relative;">
+                  <img alt="Evelyn" src="assets/web_img_0f18d5d8.webp"
+                    style="border-radius: 50%; width: 50px; height: 50px;" />
+                  <div class="online-dot" style="bottom: 0; right: 0;"></div>
+                </div>
+                <span
+                  style="background: rgba(16,185,129,0.1); color: #10b981; padding: 4px 8px; border-radius: 12px; font-size: 0.75rem;">Excavating</span>
+              </div>
+              <h4 style="margin: 0 0 5px 0; color: #fff;">Alpha Team (Rome)</h4>
+              <p style="margin: 0 0 15px 0; font-size: 0.85rem; color: var(--dash-text-muted);">Lead: Dr. Evelyn Carter
+              </p>
+              <div style="display: flex; gap: 10px;">
+                <button onclick="window.location.href='404.html';"
+                  style="flex: 1; padding: 8px; background: var(--accent-orange); color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">Message</button>
+                <button onclick="window.location.href='404.html';"
+                  style="flex: 1; padding: 8px; background: transparent; color: white; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">View
+                  Logs</button>
+              </div>
+            </div>
+            <!-- Team Card -->
+            <div style="background: rgba(0,0,0,0.2); border-radius: 8px; padding: 15px; border: 1px solid #333;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                <div class="team-avatar" style="position: relative;">
+                  <img alt="Marcus" src="assets/web_img_15612f55.webp"
+                    style="border-radius: 50%; width: 50px; height: 50px;" />
+                  <div class="online-dot" style="bottom: 0; right: 0;"></div>
+                </div>
+                <span
+                  style="background: rgba(234,179,8,0.1); color: #eab308; padding: 4px 8px; border-radius: 12px; font-size: 0.75rem;">Surveying</span>
+              </div>
+              <h4 style="margin: 0 0 5px 0; color: #fff;">Beta Team (Alexandria)</h4>
+              <p style="margin: 0 0 15px 0; font-size: 0.85rem; color: var(--dash-text-muted);">Lead: Dr. Marcus Liu</p>
+              <div style="display: flex; gap: 10px;">
+                <button onclick="window.location.href='404.html';"
+                  style="flex: 1; padding: 8px; background: var(--accent-orange); color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">Message</button>
+                <button onclick="window.location.href='404.html';"
+                  style="flex: 1; padding: 8px; background: transparent; color: white; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">View
+                  Logs</button>
+              </div>
+            </div>
+            <!-- Team Card -->
+            <div style="background: rgba(0,0,0,0.2); border-radius: 8px; padding: 15px; border: 1px solid #333;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                <div class="team-avatar" style="position: relative;">
+                  <img alt="Sophia" src="assets/web_img_c6804fa2.webp"
+                    style="border-radius: 50%; width: 50px; height: 50px;" />
+                  <div class="online-dot" style="bottom: 0; right: 0;"></div>
+                </div>
+                <span
+                  style="background: rgba(59,130,246,0.1); color: #3b82f6; padding: 4px 8px; border-radius: 12px; font-size: 0.75rem;">Analyzing
+                  Data</span>
+              </div>
+              <h4 style="margin: 0 0 5px 0; color: #fff;">Gamma Team (Siem Reap)</h4>
+              <p style="margin: 0 0 15px 0; font-size: 0.85rem; color: var(--dash-text-muted);">Lead: Dr. Sophia Patel
+              </p>
+              <div style="display: flex; gap: 10px;">
+                <button onclick="window.location.href='404.html';"
+                  style="flex: 1; padding: 8px; background: var(--accent-orange); color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">Message</button>
+                <button onclick="window.location.href='404.html';"
+                  style="flex: 1; padding: 8px; background: transparent; color: white; border: 1px solid #555; border-radius: 4px; cursor: pointer; font-size: 0.85rem;">View
+                  Logs</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- JOURNAL SECTION -->
+      <div class="dashboard-scroll-area" id="section-journal" style="display: none;">
+        <div class="widget-panel" style="margin: 24px;">
+          <div class="widget-header">
+            <h3>Research Journal</h3>
+            <button onclick="window.location.href='404.html';"
+              style="padding: 6px 12px; background: transparent; border: 1px solid var(--accent-orange); color: var(--accent-orange); border-radius: 4px; cursor: pointer;">New
+              Entry</button>
+          </div>
+          <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 15px;">
+            <div style="padding: 15px; border-bottom: 1px solid #333;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <strong style="color: #fff; font-size: 1.1rem;">Stratigraphy Analysis of North Quadrant</strong>
+                <span style="color: var(--dash-text-muted); font-size: 0.85rem;">May 26, 2025</span>
+              </div>
+              <p style="color: var(--dash-text-muted); font-size: 0.95rem; line-height: 1.5; margin: 0 0 10px 0;">Soil
+                composition indicates a sudden deposition layer consistent with historical flooding records from 42 BC.
+                Continuing to excavate deeper layers.</p>
+              <div style="display: flex; gap: 10px; align-items: center;">
+                <img src="assets/web_img_7bed14e7.webp" style="border-radius: 50%; width: 24px; height: 24px;" />
+                <span style="font-size: 0.85rem; color: #aaa;">Dr. Evelyn Carter</span>
+                <span
+                  style="font-size: 0.75rem; background: #333; padding: 2px 6px; border-radius: 4px; margin-left: auto;">Field
+                  Notes</span>
+              </div>
+            </div>
+            <div style="padding: 15px; border-bottom: 1px solid #333;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <strong style="color: #fff; font-size: 1.1rem;">Ceramic Dating Results - Alexandria</strong>
+                <span style="color: var(--dash-text-muted); font-size: 0.85rem;">May 24, 2025</span>
+              </div>
+              <p style="color: var(--dash-text-muted); font-size: 0.95rem; line-height: 1.5; margin: 0 0 10px 0;">
+                Thermoluminescence dating confirms the amphorae fragments originate from the early Ptolemaic period.
+                This predates our initial estimates by a century.</p>
+              <div style="display: flex; gap: 10px; align-items: center;">
+                <img src="assets/web_img_3f150417.webp" style="border-radius: 50%; width: 24px; height: 24px;" />
+                <span style="font-size: 0.85rem; color: #aaa;">Dr. Marcus Liu</span>
+                <span
+                  style="font-size: 0.75rem; background: #333; padding: 2px 6px; border-radius: 4px; margin-left: auto;">Lab
+                  Report</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- SETTINGS SECTION -->
+      <div class="dashboard-scroll-area" id="section-settings" style="display: none;">
+        <div class="widget-panel" style="margin: 24px;">
+          <div class="widget-header">
+            <h3>System Settings</h3>
+          </div>
+          <div style="padding: 20px; display: grid; grid-template-columns: 1fr 2fr; gap: 30px;">
+            <div style="border-right: 1px solid #333; padding-right: 20px;">
+              <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;">
+                <li
+                  style="padding: 10px; background: rgba(255,255,255,0.05); border-radius: 4px; color: #fff; cursor: pointer; border-left: 3px solid var(--accent-orange);">
+                  Profile Settings</li>
+                <li style="padding: 10px; color: var(--dash-text-muted); cursor: pointer;">Notifications</li>
+                <li style="padding: 10px; color: var(--dash-text-muted); cursor: pointer;">User Management</li>
+                <li style="padding: 10px; color: var(--dash-text-muted); cursor: pointer;">Data Export</li>
+              </ul>
+            </div>
+            <div>
+              <h4
+                style="margin-top: 0; color: #fff; border-bottom: 1px solid #333; padding-bottom: 10px; margin-bottom: 20px;">
+                Profile Information</h4>
+              <div style="display: flex; flex-direction: column; gap: 15px; max-width: 400px;">
+                <div>
+                  <label
+                    style="display: block; font-size: 0.85rem; color: var(--dash-text-muted); margin-bottom: 5px;">Full
+                    Name</label>
+                  <input
+                    style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #444; background: #222; color: #fff;"
+                    type="text" value="Dr. Evelyn Carter" />
+                </div>
+                <div>
+                  <label
+                    style="display: block; font-size: 0.85rem; color: var(--dash-text-muted); margin-bottom: 5px;">Email
+                    Address</label>
+                  <input
+                    style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #444; background: #222; color: #fff;"
+                    type="email" value="e.carter@Stackly.edu" />
+                </div>
+                <div>
+                  <label
+                    style="display: block; font-size: 0.85rem; color: var(--dash-text-muted); margin-bottom: 5px;">Role</label>
+                  <input disabled=""
+                    style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #333; background: #1a1a1a; color: #888;"
+                    type="text" value="Lead Archaeologist" />
+                </div>
+                <button onclick="window.location.href='404.html';"
+                  style="padding: 10px; background: var(--accent-orange); color: white; border: none; border-radius: 4px; cursor: pointer; margin-top: 10px; font-weight: 500;">Save
+                  Changes</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="js/main.js"></script>
+  <script>
     // Immediate auth check
     (function checkAuth() {
       const activeUserJson = localStorage.getItem('currentUser');
@@ -661,7 +819,7 @@
           sections.forEach(sec => {
             sec.style.display = sec.id === targetId ? 'flex' : 'none';
           });
-          
+
           // Optionally update title
           const titleMap = {
             'section-dashboard': 'Dashboard',
@@ -685,7 +843,7 @@
           mobileToggle.classList.toggle('open');
           sidebar.classList.toggle('open');
         });
-        
+
         // Close sidebar when a link is clicked on mobile
         sidebarLinks.forEach(link => {
           link.addEventListener('click', () => {
@@ -699,4 +857,5 @@
     });
   </script>
 </body>
+
 </html>

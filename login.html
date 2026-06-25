@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Researcher Sign In - Archaios Institute</title>
+<meta content="Sign in to your Archaios researcher account to manage excavations, review site logs, and access cataloged findings." name="description"/>
+<link href="css/main.css" rel="stylesheet"/>
+<link href="css/login.css" rel="stylesheet"/>
+<style>
+    html, body { height: 100%; margin: 0; }
+    body { display: flex; align-items: center; justify-content: center; }
+    .auth-section { width: 100%; padding: 0; }
+  </style>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+</head>
+<body>
+<section class="auth-section">
+<div class="container">
+<div class="auth-wrapper glass-card">
+<div class="auth-logo">
+<img alt="Archaios" src="assets/logo.webp"/>
+</div>
+<div class="auth-header">
+<h2>Welcome Back</h2>
+<p>Enter your credentials to access the portal.</p>
+</div>
+<form class="auth-form" id="login-form">
+<div class="form-group">
+<label class="form-label" for="role">Select Role</label>
+<select class="form-control" id="role" required="" style="background-color: var(--bg-stone); color: var(--text-primary);">
+<option disabled="" selected="" value="">Select Role</option>
+<option value="user">User</option>
+<option value="admin">Admin</option>
+</select>
+</div>
+<div class="form-group">
+<label class="form-label" for="email">Email Address</label>
+<input autocomplete="email" class="form-control" id="email" placeholder="user@archaios.org" required="" type="email"/>
+</div>
+<div class="form-group">
+<label class="form-label" for="password">Password</label>
+<div class="password-wrapper">
+<input autocomplete="current-password" class="form-control" id="password" placeholder="••••••••" required="" type="password"/>
+<button aria-label="Toggle password visibility" class="toggle-password" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+</button>
+</div>
+</div>
+<div class="auth-options">
+<label class="remember-me">
+<input type="checkbox"/> Remember me
+            </label>
+<a class="forgot-link" href="404.html">Forgot password?</a>
+</div>
+<div class="error-box" id="error-message" style="display: none;"></div>
+<button class="btn btn-primary btn-block" type="submit">LOGIN TO ACCOUNT</button>
+</form>
+<div class="auth-footer">
+<p>New here? <a href="signup.html">Create an account</a></p>
+</div>
+</div>
+</div>
+</section>
+<script src="js/main.js"></script>
+<!-- Login Validation JS -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+      const loginForm = document.getElementById('login-form');
+      const errorMsg = document.getElementById('error-message');
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        errorMsg.style.display = 'none';
+
+        const role = document.getElementById('role').value;
+        const email = document.getElementById('email').value.trim().toLowerCase();
+        const password = document.getElementById('password').value;
+
+        // Fetch users database
+        const users = JSON.parse(localStorage.getItem('users') || '[]');
+        let matchedUser = users.find(u => u.role === role && u.email === email && u.password === password);
+
+        // If not found in DB, auto-create a mock profile to allow the login to proceed
+        if (!matchedUser) {
+          matchedUser = {
+            username: email.split('@')[0],
+            email: email,
+            password: password,
+            role: role,
+            avatar: "assets/web_img_a25bf0fc.webp",
+            savedArticles: [],
+            excavations: [],
+            totalDigs: 0,
+            relicsCataloged: 0
+          };
+          users.push(matchedUser);
+          localStorage.setItem('users', JSON.stringify(users));
+        }
+
+        // Store log session
+        localStorage.setItem('currentUser', JSON.stringify(matchedUser));
+        
+        if (matchedUser.role === 'admin') {
+          window.location.replace('admin-dashboard.html');
+        } else {
+          window.location.replace('user-dashboard.html');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

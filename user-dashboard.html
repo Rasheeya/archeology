@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Defence Dashboard</title>
+<meta content="Real-time monitoring, threat intelligence, and operational readiness overview." name="description"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="css/main.css?v=2" rel="stylesheet"/>
+<link href="css/dashboard-layout.css?v=2" rel="stylesheet"/>
+<link href="css/defence-theme.css?v=2" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+</head>
+<body class="defence-theme">
+<div class="def-app-container">
+<!-- SIDEBAR -->
+<aside class="def-sidebar">
+<div class="def-sidebar-brand">
+<a class="nav-logo" href="index.html">
+<img alt="stackly" src="assets/logo.webp" style="width: 150px;"/>
+</a>
+</div>
+<nav class="def-nav">
+<a class="def-nav-link active" data-target="section-dashboard" href="#">
+<span class="icon"><i class="fa-solid fa-house"></i></span> Dashboard
+        </a>
+<a class="def-nav-link" data-target="section-units-assets" href="#">
+<span class="icon"><i class="fa-solid fa-shield-halved"></i></span> Units &amp; Assets
+        </a>
+<a class="def-nav-link" data-target="section-personnel" href="#">
+<span class="icon"><i class="fa-solid fa-users"></i></span> Personnel
+        </a>
+<a class="def-nav-link" data-target="section-communications" href="#">
+<span class="icon"><i class="fa-solid fa-message"></i></span> Communications
+        </a>
+<a class="def-nav-link" data-target="section-reports-analytics" href="#">
+<span class="icon"><i class="fa-solid fa-chart-column"></i></span> Reports &amp; Analytics
+        </a>
+<a class="def-nav-link" data-target="section-settings" href="#">
+<span class="icon"><i class="fa-solid fa-gear"></i></span> Settings
+        </a>
+</nav>
+<!-- Overall Defence Readiness -->
+<div class="def-readiness-widget">
+<a class="def-logout-btn" href="#" id="sidebar-logout">Log Out</a>
+</div>
+</aside>
+<!-- MAIN CONTENT -->
+<main class="def-main">
+<!-- HEADER -->
+<header class="def-header">
+<div class="header-left">
+<button class="def-mobile-toggle" aria-label="Toggle Menu" id="user-mobile-toggle">
+<span></span><span></span><span></span>
+</button>
+<img src="assets/logo.webp" alt="Stackly Logo" class="mobile-header-logo" />
+<div>
+<h1>Defence Dashboard</h1>
+<p>Real-time monitoring, threat intelligence, and operational readiness overview.</p>
+</div>
+</div>
+<div class="header-right">
+<div class="def-search">
+<span><i class="fa-solid fa-magnifying-glass"></i></span>
+<input placeholder="Search assets, locations, reports..." type="text"/>
+</div>
+<div class="def-icon-btn"><i class="fa-solid fa-bell"></i><span class="badge">8</span></div>
+<div class="def-icon-btn"><i class="fa-solid fa-envelope"></i><span class="badge">3</span></div>
+<div class="def-user">
+<img alt="Arjun" src="assets/web_img_4af1a8a7.webp"/>
+<div class="def-user-info">
+<strong>Col. Arjun Singh</strong>
+<span>Operations Command</span>
+</div>
+<span style="font-size:0.7rem;color:var(--dash-text-muted);">▼</span>
+</div>
+</div>
+</header>
+<!-- SCROLLABLE DASHBOARD -->
+<div class="def-content" id="section-dashboard">
+<!-- ROW 1: STAT CARDS -->
+<div class="def-top-controls">
+<div style="flex:1;"></div>
+<select><option>Operational View</option></select>
+<select><option>Last 24 Hours</option></select>
+</div>
+<div class="def-stats-row">
+<div class="def-stat-card">
+<div class="icon-wrap" style="color:var(--accent-orange);border-color:var(--accent-orange);"><i class="fa-solid fa-bullseye"></i></div>
+<div class="stat-info">
+<span class="label">Active Operations</span>
+<span class="val">12</span>
+<span class="trend pos">+2 from yesterday</span>
+</div>
+</div>
+<div class="def-stat-card">
+<div class="icon-wrap" style="color:var(--accent-orange);border-color:var(--accent-orange);"><i class="fa-solid fa-shield-halved"></i></div>
+<div class="stat-info">
+<span class="label">Total Assets</span>
+<span class="val">245</span>
+<span class="trend pos">+8 deployed</span>
+</div>
+</div>
+<div class="def-stat-card">
+<div class="icon-wrap" style="color:var(--accent-orange);border-color:var(--accent-orange);"><i class="fa-solid fa-users"></i></div>
+<div class="stat-info">
+<span class="label">Personnel Deployed</span>
+<span class="val">8,452</span>
+<span class="trend pos">+235 from yesterday</span>
+</div>
+</div>
+<div class="def-stat-card">
+<div class="icon-wrap warning" style="color:#ef4444;border-color:#ef4444;"><i class="fa-solid fa-triangle-exclamation"></i></div>
+<div class="stat-info">
+<span class="label">Threat Alerts</span>
+<span class="val">7</span>
+<span class="trend neg">+1 high priority</span>
+</div>
+</div>
+<div class="def-stat-card">
+<div class="icon-wrap" style="color:var(--accent-orange);border-color:var(--accent-orange);"><i class="fa-solid fa-satellite-dish"></i></div>
+<div class="stat-info">
+<span class="label">Surveillance Coverage</span>
+<span class="val">89%</span>
+<span class="trend pos">+5% from yesterday</span>
+</div>
+</div>
+<div class="def-stat-card">
+<div class="icon-wrap success" style="color:#10b981;border-color:#10b981;"><i class="fa-solid fa-shield-halved"></i></div>
+<div class="stat-info">
+<span class="label">Mission Success Rate</span>
+<span class="val">94%</span>
+<span class="trend pos">+3% from yesterday</span>
+</div>
+</div>
+</div>
+<!-- ROW 2: MAP, OPERATIONS, ALERTS -->
+<div class="def-grid-row-2">
+<!-- Theatre Map -->
+<div class="def-panel wide-panel">
+<div class="panel-header">
+<h3>Theatre Operations Map</h3>
+<div class="map-tabs">
+<button class="active" onclick="window.location.href='404.html';">All</button>
+<button onclick="window.location.href='404.html';">Air</button>
+<button onclick="window.location.href='404.html';">Land</button>
+<button onclick="window.location.href='404.html';">Naval</button>
+<button onclick="window.location.href='404.html';">Cyber</button>
+</div>
+</div>
+<div class="map-container">
+<!-- Map Background Mock -->
+<div class="map-bg" style="background: url('assets/web_img_41c26c89.webp') center/cover;">
+<div class="map-overlay"></div>
+<!-- Pins -->
+<div class="pin friendly" style="top:30%; left:20%;"><i class="fa-solid fa-building"></i></div>
+<div class="pin allied" style="top:50%; left:30%;"><i class="fa-solid fa-shield-halved"></i></div>
+<div class="pin threat pulse" style="top:25%; left:65%;"><i class="fa-solid fa-triangle-exclamation"></i></div>
+<div class="pin surv" style="top:70%; left:40%;"><i class="fa-solid fa-satellite-dish"></i></div>
+<div class="map-legend">
+<div><span class="dot friendly"></span> Friendly Forces</div>
+<div><span class="dot allied"></span> Allied Forces</div>
+<div><span class="dot threat"></span> Threat Detected</div>
+<div><span class="dot surv"></span> Surveillance Active</div>
+</div>
+<div class="map-controls">
+<button onclick="window.location.href='404.html';"><i class="fa-solid fa-bullseye"></i></button>
+<button onclick="window.location.href='404.html';">+</button>
+<button onclick="window.location.href='404.html';">-</button>
+<button onclick="window.location.href='404.html';">⤢</button>
+<button onclick="window.location.href='404.html';"><i class="fa-solid fa-box"></i></button>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+<!-- ROW 3: CHARTS AND UNITS -->
+<div class="def-grid-row-3">
+<!-- Asset Status Overview -->
+<div class="def-panel">
+<div class="panel-header">
+<h3>Asset Status Overview</h3>
+<a href="404.html">View all</a>
+</div>
+<div class="def-donut-layout">
+<div class="def-donut-wrap">
+<svg class="def-donut" viewbox="0 0 36 36">
+<path class="segment c1" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke-dasharray="18, 100"></path>
+<path class="segment c2" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke-dasharray="52, 100" stroke-dashoffset="-18"></path>
+<path class="segment c3" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke-dasharray="16, 100" stroke-dashoffset="-70"></path>
+<path class="segment c4" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" stroke-dasharray="14, 100" stroke-dashoffset="-86"></path>
+</svg>
+<div class="donut-inner">
+<strong>245</strong>
+<span>Total Assets</span>
+</div>
+</div>
+<div class="def-donut-legend">
+<div class="l-item"><span class="l-dot c1"></span> Air Assets <span>45 (18%)</span></div>
+<div class="l-item"><span class="l-dot c2"></span> Land Assets <span>128 (52%)</span></div>
+<div class="l-item"><span class="l-dot c3"></span> Naval Assets <span>38 (16%)</span></div>
+<div class="l-item"><span class="l-dot c4"></span> Support Assets <span>34 (14%)</span></div>
+</div>
+</div>
+</div>
+<!-- Threat Level -->
+<div class="def-panel">
+<div class="panel-header">
+<h3>Threat Level by Region</h3>
+<a href="404.html">View all</a>
+</div>
+<div class="def-bar-chart">
+<div class="y-axis">
+<span>High</span>
+<span>Medium</span>
+<span>Low</span>
+<span>Minimal</span>
+</div>
+<div class="bar-area">
+<div class="b-col"><div class="b-fill red" style="height: 90%;"></div><span>North</span></div>
+<div class="b-col"><div class="b-fill orange" style="height: 60%;"></div><span>West</span></div>
+<div class="b-col"><div class="b-fill yellow" style="height: 30%;"></div><span>East</span></div>
+<div class="b-col"><div class="b-fill orange" style="height: 55%;"></div><span>South</span></div>
+<div class="b-col"><div class="b-fill green" style="height: 20%;"></div><span>Central</span></div>
+</div>
+</div>
+</div>
+<!-- Mission Success Trend -->
+<div class="def-panel">
+<div class="panel-header">
+<h3>Mission Success Trend</h3>
+<a href="404.html">View report</a>
+</div>
+<div class="def-line-chart">
+<div class="y-axis">
+<span>100%</span>
+<span>75%</span>
+<span>50%</span>
+<span>25%</span>
+<span>0%</span>
+</div>
+<div class="line-area">
+<!-- SVG Line Mock -->
+<svg class="trend-line" preserveaspectratio="none" viewbox="0 0 100 100">
+<path d="M0,40 L15,35 L30,30 L45,28 L60,25 L75,18 L90,20 L100,10" fill="none" stroke="var(--accent-orange)" stroke-width="2"></path>
+<circle cx="100" cy="10" fill="var(--accent-orange)" r="3"></circle>
+</svg>
+<div class="trend-val">94%</div>
+</div>
+<div class="x-axis">
+<span>May 20</span><span>May 21</span><span>May 22</span><span>May 23</span><span>May 24</span><span>May 25</span><span>May 26</span>
+</div>
+</div>
+</div>
+<!-- Units on Field -->
+<div class="def-panel">
+<div class="panel-header">
+<h3>Units On Field</h3>
+<a href="404.html">View all</a>
+</div>
+<div class="units-list">
+<div class="unit-item">
+<div class="unit-icon gold"><i class="fa-solid fa-shield-halved"></i></div>
+<div class="unit-info">
+<strong>1st Armored Division</strong>
+<span>1,245 Personnel</span>
+</div>
+<span class="unit-status text-green">On Mission</span>
+</div>
+<div class="unit-item">
+<div class="unit-icon gold"><i class="fa-solid fa-dove"></i></div>
+<div class="unit-info">
+<strong>7th Infantry Brigade</strong>
+<span>1,876 Personnel</span>
+</div>
+<span class="unit-status text-green">On Mission</span>
+</div>
+<div class="unit-item">
+<div class="unit-icon gold"><i class="fa-solid fa-plane"></i></div>
+<div class="unit-info">
+<strong>Air Wing Command</strong>
+<span>892 Personnel</span>
+</div>
+<span class="unit-status text-green">On Mission</span>
+</div>
+<div class="unit-item">
+<div class="unit-icon blue"><i class="fa-solid fa-anchor"></i></div>
+<div class="unit-info">
+<strong>Naval Task Group</strong>
+<span>623 Personnel</span>
+</div>
+<span class="unit-status text-blue">At Sea</span>
+</div>
+<div class="unit-item">
+<div class="unit-icon gold"><i class="fa-solid fa-globe"></i></div>
+<div class="unit-info">
+<strong>Cyber Defence Unit</strong>
+<span>156 Personnel</span>
+</div>
+<span class="unit-status text-blue">Monitoring</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- UNITS & ASSETS SECTION -->
+<div class="def-content" id="section-units-assets" style="display: none;">
+<div class="def-panel wide-panel">
+<div class="panel-header">
+<h3>Units &amp; Assets Management</h3>
+<div class="def-search" style="min-width: 250px;">
+<span><i class="fa-solid fa-magnifying-glass"></i></span>
+<input placeholder="Filter units..." type="text"/>
+</div>
+</div>
+<div style="padding: 20px;">
+<table style="width: 100%; border-collapse: collapse; color: #fff;">
+<thead>
+<tr style="border-bottom: 1px solid #333; color: var(--dash-text-muted); text-align: left;">
+<th style="padding: 12px 8px; font-weight: 500;">Unit Designation</th>
+<th style="padding: 12px 8px; font-weight: 500;">Type</th>
+<th style="padding: 12px 8px; font-weight: 500;">Location</th>
+<th style="padding: 12px 8px; font-weight: 500;">Status</th>
+<th style="padding: 12px 8px; font-weight: 500;">Readiness</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom: 1px solid #2a2a2a;">
+<td style="padding: 16px 8px;"><strong>1st Armored Division</strong></td>
+<td style="padding: 16px 8px;">Land</td>
+<td style="padding: 16px 8px;">Sector 7G (North)</td>
+<td style="padding: 16px 8px;"><span class="text-green">Deployed</span></td>
+<td style="padding: 16px 8px;">98%</td>
+</tr>
+<tr style="border-bottom: 1px solid #2a2a2a;">
+<td style="padding: 16px 8px;"><strong>Strike Wing Alpha</strong></td>
+<td style="padding: 16px 8px;">Air</td>
+<td style="padding: 16px 8px;">Base Command</td>
+<td style="padding: 16px 8px;"><span class="text-blue">Standby</span></td>
+<td style="padding: 16px 8px;">100%</td>
+</tr>
+<tr style="border-bottom: 1px solid #2a2a2a;">
+<td style="padding: 16px 8px;"><strong>Naval Task Group 4</strong></td>
+<td style="padding: 16px 8px;">Sea</td>
+<td style="padding: 16px 8px;">Coastal Zone B</td>
+<td style="padding: 16px 8px;"><span class="text-green">Patrol</span></td>
+<td style="padding: 16px 8px;">92%</td>
+</tr>
+<tr style="border-bottom: 1px solid #2a2a2a;">
+<td style="padding: 16px 8px;"><strong>Drone Squadron X</strong></td>
+<td style="padding: 16px 8px;">Air/UAV</td>
+<td style="padding: 16px 8px;">Western Border</td>
+<td style="padding: 16px 8px;"><span style="color: #ef4444;">Maintenance</span></td>
+<td style="padding: 16px 8px;">45%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- PERSONNEL SECTION -->
+<div class="def-content" id="section-personnel" style="display: none;">
+<div class="def-panel wide-panel">
+<div class="panel-header">
+<h3>Personnel Overview</h3>
+<button onclick="window.location.href='404.html';" style="background: var(--accent-orange); border: none; color: #fff; padding: 6px 12px; border-radius: 4px; cursor: pointer;">Export Roster</button>
+</div>
+<div style="padding: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;">
+<!-- Personnel Card -->
+<div style="background: #1e222a; border: 1px solid #2a2e37; border-radius: 6px; padding: 15px; display: flex; align-items: center; gap: 15px;">
+<img src="assets/web_img_e34918a1.webp" style="border-radius: 50%; width: 50px; height: 50px; border: 2px solid var(--accent-orange);"/>
+<div>
+<strong style="color: #fff; display: block; font-size: 1.05rem;">Col. Arjun Singh</strong>
+<span style="color: var(--dash-text-muted); font-size: 0.85rem; display: block; margin-bottom: 5px;">Operations Command</span>
+<span style="background: rgba(16,185,129,0.15); color: #10b981; font-size: 0.75rem; padding: 2px 6px; border-radius: 4px;">Active</span>
+</div>
+</div>
+<!-- Personnel Card -->
+<div style="background: #1e222a; border: 1px solid #2a2e37; border-radius: 6px; padding: 15px; display: flex; align-items: center; gap: 15px;">
+<img src="assets/web_img_b342bc94.webp" style="border-radius: 50%; width: 50px; height: 50px; border: 2px solid #555;"/>
+<div>
+<strong style="color: #fff; display: block; font-size: 1.05rem;">Maj. Rajesh Kumar</strong>
+<span style="color: var(--dash-text-muted); font-size: 0.85rem; display: block; margin-bottom: 5px;">Air Wing Command</span>
+<span style="background: rgba(16,185,129,0.15); color: #10b981; font-size: 0.75rem; padding: 2px 6px; border-radius: 4px;">Active</span>
+</div>
+</div>
+<!-- Personnel Card -->
+<div style="background: #1e222a; border: 1px solid #2a2e37; border-radius: 6px; padding: 15px; display: flex; align-items: center; gap: 15px;">
+<img src="assets/web_img_326a4cd0.webp" style="border-radius: 50%; width: 50px; height: 50px; border: 2px solid #555;"/>
+<div>
+<strong style="color: #fff; display: block; font-size: 1.05rem;">Capt. Priya Sharma</strong>
+<span style="color: var(--dash-text-muted); font-size: 0.85rem; display: block; margin-bottom: 5px;">Cyber Intelligence</span>
+<span style="background: rgba(245,158,11,0.15); color: #f59e0b; font-size: 0.75rem; padding: 2px 6px; border-radius: 4px;">Leave</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- COMMUNICATIONS SECTION -->
+<div class="def-content" id="section-communications" style="display: none;">
+<div class="def-panel wide-panel comms-layout" style="min-height: 500px; padding: 0;">
+<div class="comms-sidebar" style="padding: 20px;">
+<h3 style="margin-top: 0; color: #fff; margin-bottom: 15px;">Secure Channels</h3>
+<div style="display: flex; flex-direction: column; gap: 10px;">
+<div style="padding: 10px; background: rgba(255,255,255,0.05); border-radius: 4px; color: #fff; border-left: 3px solid var(--accent-orange); cursor: pointer;">Alpha Command (Encrypted)</div>
+<div style="padding: 10px; color: var(--dash-text-muted); cursor: pointer; border-radius: 4px;">Bravo Strike Force</div>
+<div style="padding: 10px; color: var(--dash-text-muted); cursor: pointer; border-radius: 4px;">Naval Comms - Region 4</div>
+<div style="padding: 10px; color: var(--dash-text-muted); cursor: pointer; border-radius: 4px;">Global Broadcast Alert</div>
+</div>
+</div>
+<div class="comms-main" style="padding: 20px; display: flex; flex-direction: column;">
+<div style="flex: 1; border: 1px solid #2a2e37; background: #15181e; border-radius: 6px; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 15px;">
+<div style="background: #1e222a; padding: 10px 15px; border-radius: 6px; max-width: 70%; align-self: flex-start; color: #ddd; border-left: 2px solid #555;">
+<span style="font-size: 0.75rem; color: var(--dash-text-muted); display: block; margin-bottom: 4px;">Command HQ - 08:42</span>
+                Status update requested for Sector 7G.
+              </div>
+<div style="background: rgba(239, 137, 43, 0.15); padding: 10px 15px; border-radius: 6px; max-width: 70%; align-self: flex-end; color: #fff; border-right: 2px solid var(--accent-orange);">
+<span style="font-size: 0.75rem; color: var(--accent-orange); display: block; margin-bottom: 4px;">You - 08:45</span>
+                Sector 7G clear. All units deployed and holding positions.
+              </div>
+</div>
+<div style="margin-top: 15px; display: flex; gap: 10px;">
+<input placeholder="Transmit secure message..." style="flex: 1; padding: 12px; border-radius: 4px; border: 1px solid #2a2e37; background: #1e222a; color: #fff;" type="text"/>
+<button onclick="window.location.href='404.html';" style="padding: 0 20px; background: var(--accent-orange); color: #fff; border: none; border-radius: 4px; cursor: pointer;"><i class="fa-solid fa-paper-plane"></i></button>
+</div>
+</div>
+</div>
+</div>
+<!-- REPORTS & ANALYTICS SECTION -->
+<div class="def-content" id="section-reports-analytics" style="display: none;">
+<div class="def-panel wide-panel">
+<div class="panel-header">
+<h3>Operational Analytics</h3>
+<select style="background: #1e222a; color: #fff; border: 1px solid #333; padding: 6px; border-radius: 4px;"><option>Last 30 Days</option></select>
+</div>
+<div class="analytics-grid" style="padding: 20px; gap: 20px;">
+<div style="border: 1px solid #2a2e37; border-radius: 6px; padding: 15px;">
+<h4 style="color: #fff; margin-top: 0;">Resource Allocation</h4>
+<div class="def-bar-chart" style="margin-top: 20px; min-height: 200px;">
+<div class="y-axis"><span>100</span><span>75</span><span>50</span><span>25</span><span>0</span></div>
+<div class="bar-area">
+<div class="b-col"><div class="b-fill green" style="height: 85%;"></div><span>Fuel</span></div>
+<div class="b-col"><div class="b-fill orange" style="height: 60%;"></div><span>Ammo</span></div>
+<div class="b-col"><div class="b-fill yellow" style="height: 95%;"></div><span>Rations</span></div>
+<div class="b-col"><div class="b-fill blue" style="height: 40%;"></div><span>Medical</span></div>
+</div>
+</div>
+</div>
+<div style="border: 1px solid #2a2e37; border-radius: 6px; padding: 15px;">
+<h4 style="color: #fff; margin-top: 0;">Recent Reports</h4>
+<ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;">
+<li style="display: flex; justify-content: space-between; padding: 10px; background: #1e222a; border-radius: 4px;">
+<span style="color: #ddd;">Operation Shield AAR</span>
+<a href="404.html" style="color: var(--accent-orange);">Download PDF</a>
+</li>
+<li style="display: flex; justify-content: space-between; padding: 10px; background: #1e222a; border-radius: 4px;">
+<span style="color: #ddd;">Weekly Threat Assessment</span>
+<a href="404.html" style="color: var(--accent-orange);">Download PDF</a>
+</li>
+<li style="display: flex; justify-content: space-between; padding: 10px; background: #1e222a; border-radius: 4px;">
+<span style="color: #ddd;">Logistics Summary - May</span>
+<a href="404.html" style="color: var(--accent-orange);">Download PDF</a>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<!-- SETTINGS SECTION -->
+<div class="def-content" id="section-settings" style="display: none;">
+<div class="def-panel wide-panel">
+<div class="panel-header">
+<h3>System Settings &amp; Security</h3>
+<div class="settings-grid" style="padding: 20px; gap: 30px;">
+<div class="settings-sidebar" style="padding-right: 20px;">
+<ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px;">
+<li style="padding: 10px; background: rgba(255,255,255,0.05); border-radius: 4px; color: #fff; cursor: pointer; border-left: 3px solid var(--accent-orange);">Command Profile</li>
+<li style="padding: 10px; color: var(--dash-text-muted); cursor: pointer;">Security Clearances</li>
+<li style="padding: 10px; color: var(--dash-text-muted); cursor: pointer;">Alert Thresholds</li>
+<li style="padding: 10px; color: var(--dash-text-muted); cursor: pointer;">System Logs</li>
+</ul>
+</div>
+<div>
+<h4 style="margin-top: 0; color: #fff; border-bottom: 1px solid #2a2e37; padding-bottom: 10px; margin-bottom: 20px;">Command Profile</h4>
+<div style="display: flex; flex-direction: column; gap: 15px; max-width: 400px;">
+<div>
+<label style="display: block; font-size: 0.85rem; color: var(--dash-text-muted); margin-bottom: 5px;">Officer Name</label>
+<input style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #2a2e37; background: #15181e; color: #fff;" type="text" value="Col. Arjun Singh"/>
+</div>
+<div>
+<label style="display: block; font-size: 0.85rem; color: var(--dash-text-muted); margin-bottom: 5px;">Clearance Level</label>
+<input disabled="" style="width: 100%; padding: 10px; border-radius: 4px; border: 1px solid #222; background: #111; color: #666;" type="text" value="Top Secret (Level 5)"/>
+</div>
+<div style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+<input checked="" id="2fa" type="checkbox"/>
+<label for="2fa" style="color: #ddd; font-size: 0.9rem;">Enable Two-Factor Authentication</label>
+</div>
+<button onclick="window.location.href='404.html';" style="padding: 10px; background: var(--accent-orange); color: white; border: none; border-radius: 4px; cursor: pointer; margin-top: 10px; font-weight: 500;">Update Configuration</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- FOOTER LIVE FEED -->
+<footer class="def-footer">
+<div class="live-feed-ticker">
+<span class="feed-label">LIVE FEED</span>
+<div class="feed-items">
+<span><span class="dot"></span> 07:45 AM Patrol Unit Alpha reached checkpoint</span>
+<span><span class="dot"></span> 07:30 AM Supply convoy ETA 45 mins</span>
+<span><span class="dot"></span> 07:15 AM Air patrol completed successfully</span>
+<span><span class="dot"></span> 07:00 AM System security scan completed</span>
+</div>
+</div>
+<button class="view-reports-btn" onclick="window.location.href='404.html';">View All Reports <i class="fa-solid fa-arrow-right"></i></button>
+</footer>
+</main>
+</div>
+<script>
+    // Immediate auth check
+    (function checkAuth() {
+      const activeUserJson = localStorage.getItem('currentUser');
+      if (!activeUserJson) {
+        window.location.replace('login.html');
+      } else {
+        const currentUser = JSON.parse(activeUserJson);
+        if (currentUser.role !== 'user') {
+          window.location.replace('admin-dashboard.html');
+        }
+      }
+    })();
+
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted || performance.getEntriesByType("navigation")[0].type === "back_forward") {
+        const activeUserJson = localStorage.getItem('currentUser');
+        if (!activeUserJson) {
+          window.location.replace('login.html');
+        } else {
+          const currentUser = JSON.parse(activeUserJson);
+          if (currentUser.role !== 'user') {
+            window.location.replace('admin-dashboard.html');
+          }
+        }
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Logout logic
+      const logoutBtn = document.getElementById('sidebar-logout');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          localStorage.removeItem('currentUser');
+          window.location.replace('login.html');
+        });
+      }
+
+      // Sidebar Navigation Logic
+      const navLinks = document.querySelectorAll('.def-nav-link');
+      const sections = document.querySelectorAll('.def-content');
+
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('data-target');
+          if (!targetId) return;
+
+          // Update active link
+          navLinks.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+
+          // Update active section
+          sections.forEach(sec => {
+            sec.style.display = sec.id === targetId ? 'flex' : 'none';
+          });
+          
+          // Optionally update title based on target
+          const titleMap = {
+            'section-dashboard': 'Defence Dashboard',
+            'section-units-assets': 'Units & Assets',
+            'section-personnel': 'Personnel',
+            'section-communications': 'Communications',
+            'section-reports-analytics': 'Reports & Analytics',
+            'section-settings': 'Settings'
+          };
+          const pageTitle = document.querySelector('.header-left h1');
+          if (pageTitle && titleMap[targetId]) {
+            pageTitle.textContent = titleMap[targetId];
+          }
+        });
+      });
+
+      // Mobile Menu Toggle Logic
+      const mobileToggle = document.getElementById('user-mobile-toggle');
+      const sidebar = document.querySelector('.def-sidebar');
+      if (mobileToggle && sidebar) {
+        mobileToggle.addEventListener('click', () => {
+          mobileToggle.classList.toggle('open');
+          sidebar.classList.toggle('open');
+        });
+        
+        // Close sidebar when a link is clicked on mobile
+        navLinks.forEach(link => {
+          link.addEventListener('click', () => {
+            if (window.innerWidth <= 768) {
+              mobileToggle.classList.remove('open');
+              sidebar.classList.remove('open');
+            }
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

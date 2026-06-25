@@ -1,0 +1,153 @@
+/* Page Header Banner */
+.page-header {
+  height: 40vh;
+  min-height: 250px;
+  background: linear-gradient(135deg, rgba(18, 21, 24, 0.95) 0%, rgba(201, 98, 59, 0.15) 100%),
+              url('../assets/web_img_10b9a550.webp') no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.page-header p {
+  color: var(--secondary);
+  font-family: var(--font-heading);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+/* Services Rows Layout */
+.services-list {
+  background-color: var(--bg-deep);
+}
+
+.services-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+
+.service-row {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+}
+
+.service-row.reverse {
+  flex-direction: row-reverse;
+}
+
+.service-media {
+  flex: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  height: 350px;
+}
+
+.service-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-slow);
+}
+
+.service-row:hover .service-media img {
+  transform: scale(1.03);
+}
+
+.service-desc {
+  flex: 1.2;
+}
+
+.service-num {
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: 900;
+  color: rgba(217, 171, 85, 0.15);
+  line-height: 1;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.service-desc h2 {
+  text-align: left;
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.service-desc p {
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.service-details {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.service-details li {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+.service-details li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--primary);
+  font-weight: bold;
+}
+
+/* Inquiry Box */
+.inquiry-section {
+  background-color: var(--bg-stone);
+  border-top: 1px solid var(--border-color);
+}
+
+.inquiry-box {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 4rem;
+}
+
+.inquiry-box h2 {
+  margin-bottom: 1rem;
+}
+
+.inquiry-box p {
+  max-width: 600px;
+  margin: 0 auto 2rem auto;
+  font-size: 1.05rem;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .service-row, .service-row.reverse {
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  .service-media {
+    width: 100%;
+    height: 250px;
+  }
+  
+  .inquiry-box {
+    padding: 2.5rem;
+  }
+}

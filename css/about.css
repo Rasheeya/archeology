@@ -1,0 +1,189 @@
+/* Page Header Banner */
+.page-header {
+  height: 40vh;
+  min-height: 250px;
+  background: linear-gradient(135deg, rgba(18, 21, 24, 0.9) 0%, rgba(201, 98, 59, 0.2) 100%),
+              url('../assets/web_img_aa899906.webp') no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: 3rem;
+  margin-bottom: 0.5rem;
+}
+
+.page-header p {
+  color: var(--secondary);
+  font-family: var(--font-heading);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+}
+
+/* About Story Section */
+.about-story {
+  background-color: var(--bg-deep);
+}
+
+.story-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.story-content h2 {
+  text-align: left;
+  margin-bottom: 1.5rem;
+}
+
+.story-content p {
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+}
+
+.story-image-wrapper {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+}
+
+.story-image-wrapper img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform var(--transition-slow);
+}
+
+.story-image-wrapper:hover img {
+  transform: scale(1.03);
+}
+
+/* Methodology Section */
+.methodology {
+  background-color: var(--bg-stone);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.methodology-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.methodology-card {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.methodology-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 1.5rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: rgba(201, 98, 59, 0.1);
+  border: 1px solid var(--primary);
+  color: var(--secondary);
+  transition: all var(--transition-normal);
+}
+
+.methodology-card:hover .methodology-icon {
+  background-color: var(--primary);
+  color: var(--text-primary);
+  box-shadow: 0 0 15px rgba(201, 98, 59, 0.4);
+  transform: rotateY(180deg);
+}
+
+.methodology-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.methodology-card p {
+  font-size: 0.85rem;
+  line-height: 1.7;
+  margin-bottom: 0;
+}
+
+/* Team Section */
+.team {
+  background-color: var(--bg-deep);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+.team-card {
+  text-align: center;
+}
+
+.team-img-wrapper {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto 1.5rem auto;
+  border: 3px solid var(--border-color);
+  transition: border-color var(--transition-normal);
+}
+
+.team-card:hover .team-img-wrapper {
+  border-color: var(--secondary);
+}
+
+.team-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.team-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.25rem;
+}
+
+.team-role {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--secondary);
+  margin-bottom: 1rem;
+}
+
+.team-bio {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 992px) {
+  .story-layout {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  
+  .methodology-grid, .team-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .methodology-card {
+    padding: 2rem;
+  }
+}

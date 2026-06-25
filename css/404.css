@@ -1,0 +1,199 @@
+/* 404 Error Page Specific Styles */
+
+.error-section {
+  min-height: calc(100vh - var(--nav-height) - 300px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 140px 2rem 80px 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.error-container {
+  max-width: 800px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+}
+
+.error-code {
+  font-size: 8rem;
+  font-family: var(--font-heading);
+  font-weight: 900;
+  color: var(--primary);
+  text-shadow: 0 0 35px rgba(201, 98, 59, 0.4);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.05em;
+  animation: pulse 3s infinite ease-in-out;
+}
+
+.error-title {
+  font-size: 2.25rem;
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.error-title span {
+  color: var(--secondary);
+}
+
+.error-text {
+  max-width: 600px;
+  margin-bottom: 2rem;
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* Interactive Excavation Board */
+.excavation-board {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  height: 320px;
+  margin: 1.5rem auto 2.5rem auto;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  background-color: #0b0d10;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg), 0 0 20px rgba(217, 171, 85, 0.05);
+  transition: border-color var(--transition-normal);
+}
+
+.excavation-board:hover {
+  border-color: var(--border-hover);
+}
+
+.excavation-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  cursor: pointer;
+  transition: opacity 0.8s ease-out;
+}
+
+.relic-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 1;
+  background: radial-gradient(circle at center, #1b2025 0%, #080a0c 100%);
+  padding: 1.5rem;
+  user-select: none;
+}
+
+.relic-svg {
+  width: 90px;
+  height: 90px;
+  color: var(--secondary);
+  filter: drop-shadow(0 0 20px rgba(217, 171, 85, 0.5));
+  transition: transform var(--transition-normal);
+}
+
+.relic-container:hover .relic-svg {
+  transform: scale(1.08) rotate(6deg);
+}
+
+.relic-title {
+  margin-top: 1rem;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  color: var(--secondary);
+  letter-spacing: 0.05em;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--transition-normal), transform var(--transition-normal);
+}
+
+.relic-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+  max-width: 320px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--transition-normal) 0.1s, transform var(--transition-normal) 0.1s;
+}
+
+.relic-container.revealed .relic-title,
+.relic-container.revealed .relic-desc {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.excavation-prompt {
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--secondary);
+  margin-bottom: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: rgba(217, 171, 85, 0.06);
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  border: 1px solid rgba(217, 171, 85, 0.12);
+}
+
+.excavation-prompt svg {
+  animation: float-icon 2s infinite ease-in-out;
+}
+
+.error-actions {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Animations */
+@keyframes float-icon {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 35px rgba(201, 98, 59, 0.4)); }
+  50% { transform: scale(1.02); filter: drop-shadow(0 0 45px rgba(201, 98, 59, 0.65)); }
+}
+
+@media (max-width: 768px) {
+  .error-code {
+    font-size: 6rem;
+  }
+  .error-title {
+    font-size: 1.75rem;
+  }
+  .excavation-board {
+    height: 280px;
+  }
+  .error-actions {
+    flex-direction: column;
+    width: 100%;
+    max-width: 320px;
+    gap: 1rem;
+  }
+  .error-actions .btn {
+    width: 100%;
+  }
+}

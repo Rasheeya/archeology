@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Journal - Archaios Institute</title>
+<meta content="Explore archaeological discoveries, research journals, and excavation updates from the Archaios team." name="description"/>
+<link href="css/main.css" rel="stylesheet"/>
+<link href="css/blog.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+</head>
+<body>
+<!-- Navbar -->
+<header class="navbar">
+<div class="nav-container">
+<a class="nav-logo" href="index.html">
+<img alt="Archaios" src="assets/logo.webp"/>
+</a>
+<ul class="nav-menu">
+<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+<li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+<li class="nav-item"><a class="nav-link" href="demos.html">Virtual Dig</a></li>
+<li class="nav-item"><a class="nav-link" href="blog.html">Journal</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+</ul>
+<div class="nav-actions"></div>
+<button aria-label="Toggle Menu" class="nav-toggle">
+<span></span>
+<span></span>
+<span></span>
+</button>
+</div>
+</header>
+<!-- Page Header -->
+<section class="page-header">
+<div class="container fade-in">
+<h1>Research Journal</h1>
+<p>Field notes, scientific releases, and excavation journals.</p>
+</div>
+</section>
+<!-- Blog Content -->
+<section class="blog-section">
+<div class="container">
+<!-- Category Filter -->
+<div class="category-filters fade-in">
+<button class="filter-btn active" data-filter="all">All Entries</button>
+<button class="filter-btn" data-filter="tech">Technology</button>
+<button class="filter-btn" data-filter="excavations">Excavations</button>
+<button class="filter-btn" data-filter="relics">Relics</button>
+</div>
+<!-- Featured Post -->
+<div class="featured-post glass-card fade-in blog-post-card" data-category="tech">
+<div class="featured-img-wrapper">
+<img alt="LiDAR Laser Satellite Scan" src="assets/web_img_0ffac912.webp"/>
+</div>
+<div class="featured-body">
+<span class="post-category">Technology</span>
+<h2>LIDAR Technology Reveals Forgotten Cities</h2>
+<p>By mapping topography using thousands of infrared lasers shot from airplanes, research teams have identified over 60,000 hidden houses, palace complexes, and defense structures underneath dense forest canopies in Guatemala.</p>
+<div class="post-meta">
+<span>By Marcus Vance</span>
+<span>June 15, 2026</span>
+<span>8 min read</span>
+</div>
+<button class="btn btn-secondary save-article-btn" data-title="LIDAR Technology Reveals Forgotten Cities">Save Article</button>
+</div>
+</div>
+<!-- Blog Grid -->
+<div class="blog-grid">
+<!-- Post 1 -->
+<div class="blog-post-card glass-card fade-in" data-category="excavations">
+<div class="post-img-wrapper">
+<img alt="Petra Ruins Jordan" src="assets/web_img_d00dd9c2.webp"/>
+</div>
+<div class="post-body">
+<span class="post-category">Excavations</span>
+<h3>Excavations at Petra: New Chambers Found</h3>
+<p>Recent ground-penetrating radar grids have pinpointed secondary cavern paths 15 meters below the Treasury's floor level. Excavation permits are now approved.</p>
+<div class="post-meta">
+<span>Dr. Evelyn Thorne</span>
+<span>May 28, 2026</span>
+</div>
+<button class="btn-text save-article-btn" data-title="Excavations at Petra: New Chambers Found">Save Article →</button>
+</div>
+</div>
+<!-- Post 2 -->
+<div class="blog-post-card glass-card fade-in" data-category="relics">
+<div class="post-img-wrapper">
+<img alt="Roman columns forum" src="assets/web_img_6a015bf7.webp"/>
+</div>
+<div class="post-body">
+<span class="post-category">Relics</span>
+<h3>Roman Gold Hoard Restored in laboratory</h3>
+<p>Twenty-four Trajanic gold coins recovered from the Vesuvian volcanic mud layer are now cleaned of sulphur deposits. Analysis details their origin from Spain.</p>
+<div class="post-meta">
+<span>Dr. Sarah Lin</span>
+<span>April 12, 2026</span>
+</div>
+<button class="btn-text save-article-btn" data-title="Roman Gold Hoard Restored in laboratory">Save Article →</button>
+</div>
+</div>
+<!-- Post 3 -->
+<div class="blog-post-card glass-card fade-in" data-category="tech">
+<div class="post-img-wrapper">
+<img alt="Lab microscope beaker" src="assets/web_img_f00cee7a.webp"/>
+</div>
+<div class="post-body">
+<span class="post-category">Technology</span>
+<h3>Isotope Mapping of Bronze Age Trade</h3>
+<p>By extracting strontium profiles from skeletal enamel discovered in Cyprus tombs, researchers have mapped copper mineral trading routes across the Aegean Sea.</p>
+<div class="post-meta">
+<span>Dr. Sarah Lin</span>
+<span>March 05, 2026</span>
+</div>
+<button class="btn-text save-article-btn" data-title="Isotope Mapping of Bronze Age Trade">Save Article →</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-col footer-about">
+<h4>Archaios Institute</h4>
+<p>A digital heritage and active research institute dedicated to unearthing historical secrets and restoring architectural landmarks worldwide.</p>
+<div class="footer-socials">
+<a aria-label="Instagram" href="404.html">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+</a>
+<a aria-label="X" href="404.html">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg>
+</a>
+<a aria-label="LinkedIn" href="404.html">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect height="12" width="4" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+</a>
+<a aria-label="YouTube" href="404.html">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+</a>
+</div>
+</div>
+<div class="footer-col">
+<h4>Explore</h4>
+<ul class="footer-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About Us</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="demos.html">Interactive Demos</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Resources</h4>
+<ul class="footer-links">
+<li><a href="blog.html">Journal</a></li>
+<li><a href="contact.html">Contact Us</a></li>
+<li><a href="login.html">Researcher Login</a></li>
+<li><a href="signup.html">Join Initiative</a></li>
+</ul>
+</div>
+<div class="footer-col footer-newsletter">
+<h4>Research Journal</h4>
+<p>Subscribe to receive quarterly field reports and excavation bulletins.</p>
+<form class="newsletter-form">
+<input class="newsletter-input" placeholder="researcher@university.edu" required="" type="email"/>
+<button class="newsletter-btn" type="submit">Join</button>
+</form>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 Archaios Institute. All rights reserved. Registered heritage organization.</p>
+</div>
+</div>
+</footer>
+<script src="js/main.js"></script>
+<!-- Blog Filtering and Article Saving JavaScript -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // --- 1. Category Filter Logic ---
+      const filters = document.querySelectorAll('.filter-btn');
+      const posts = document.querySelectorAll('.blog-post-card');
+
+      filters.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filters.forEach(f => f.classList.remove('active'));
+          btn.classList.add('active');
+
+          const category = btn.dataset.filter;
+
+          posts.forEach(post => {
+            if (category === 'all' || post.dataset.category === category) {
+              post.style.display = 'grid';
+              if (post.classList.contains('featured-post') && window.innerWidth > 768) {
+                post.style.display = 'grid';
+              } else if (!post.classList.contains('featured-post')) {
+                post.style.display = 'flex';
+              }
+            } else {
+              post.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // --- 2. Save Article to Dashboard Logic ---
+      const saveButtons = document.querySelectorAll('.save-article-btn');
+      saveButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const title = btn.dataset.title;
+          const currentUserJson = localStorage.getItem('currentUser');
+          
+          if (!currentUserJson) {
+            alert("Please Sign In first to save articles to your research profile.");
+            window.location.href = 'login.html';
+            return;
+          }
+
+          const user = JSON.parse(currentUserJson);
+          if (user.role === 'admin') {
+            alert("Admin accounts cannot bookmark articles.");
+            return;
+          }
+
+          if (user.savedArticles.includes(title)) {
+            alert("This article is already bookmarked on your dashboard.");
+            return;
+          }
+
+          // Save article to current session
+          user.savedArticles.push(title);
+          localStorage.setItem('currentUser', JSON.stringify(user));
+
+          // Sync with the wider users database
+          const users = JSON.parse(localStorage.getItem('users'));
+          const idx = users.findIndex(u => u.email === user.email);
+          if (idx !== -1) {
+            users[idx] = user;
+            localStorage.setItem('users', JSON.stringify(users));
+          }
+
+          btn.innerText = "Saved <i class="fa-solid fa-check"></i>";
+          btn.disabled = true;
+          alert(`"${title}" has been saved to your dashboard portfolio.`);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

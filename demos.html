@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Virtual Excavation Site - Archaios Demos</title>
+<meta content="Try your hand at archaeology with our interactive 3D virtual excavation sandbox. Brush away sand grid sectors to unearth ancient relics." name="description"/>
+<link href="css/main.css" rel="stylesheet"/>
+<link href="css/demos.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+</head>
+<body>
+<!-- Navbar -->
+<header class="navbar">
+<div class="nav-container">
+<a class="nav-logo" href="index.html">
+<img alt="Archaios" src="assets/logo.webp"/>
+</a>
+<ul class="nav-menu">
+<li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+<li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+<li class="nav-item"><a class="nav-link" href="demos.html">Virtual Dig</a></li>
+<li class="nav-item"><a class="nav-link" href="blog.html">Journal</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+</ul>
+<div class="nav-actions"></div>
+<button aria-label="Toggle Menu" class="nav-toggle">
+<span></span>
+<span></span>
+<span></span>
+</button>
+</div>
+</header>
+<!-- Page Header -->
+<section class="page-header">
+<div class="container fade-in">
+<h1>Interactive Sandbox Demo</h1>
+<p>Simulating archaeology field work using web technology.</p>
+</div>
+</section>
+<!-- Sandbox Game Section -->
+<section class="sandbox-section">
+<div class="container">
+<div class="demo-intro fade-in">
+<h2>Virtual Excavation Grid</h2>
+<p>Select any sector on the 6x6 grid. Each click represents brushing away a layer of soil. It takes <strong>3 brush strokes</strong> to fully clear a grid cell. Be careful: you only have a limited amount of equipment strength (dig actions)!</p>
+</div>
+<div class="sandbox-layout">
+<!-- Game Column: Grid -->
+<div class="game-area glass-card fade-in">
+<div class="game-dashboard">
+<div class="dash-stat">
+<span class="stat-lbl">Dig Actions Left</span>
+<span class="stat-val" id="dig-actions">20</span>
+</div>
+<div class="dash-stat">
+<span class="stat-lbl">Relics Found</span>
+<span class="stat-val" id="relics-count">0 / 6</span>
+</div>
+<div class="dash-stat">
+<span class="stat-lbl">Sectors Cleared</span>
+<span class="stat-val" id="sectors-cleared">0</span>
+</div>
+<button class="btn btn-secondary" id="reset-btn">Reset Site</button>
+</div>
+<!-- The Grid -->
+<div class="dig-grid" id="dig-grid">
+<!-- Programmatically populated in script -->
+</div>
+</div>
+<!-- Inventory Sidebar Column -->
+<div class="inventory-sidebar glass-card fade-in">
+<h3>Cataloged Findings</h3>
+<p class="inv-subtitle">Relics unearthed in the active session.</p>
+<div class="inventory-list" id="inventory-list">
+<div class="empty-inventory" id="empty-inventory">
+<svg fill="none" height="48" stroke="currentColor" stroke-width="1.5" viewbox="0 0 24 24" width="48">
+<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+</svg>
+<p>No artifacts cataloged yet. Start excavating the grid cells to find relics.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Popup Relic Unearthing Modal -->
+<div class="modal-overlay" id="relic-modal">
+<div class="relic-modal-card glass-card">
+<button class="modal-close-btn" id="modal-close">×</button>
+<div class="relic-modal-body">
+<div class="relic-icon" id="relic-modal-icon"><i class="fa-solid fa-building-columns"></i></div>
+<h2 id="relic-modal-title">Relic Discovered!</h2>
+<span class="relic-period" id="relic-modal-period">Nabataean Era</span>
+<div class="divider"></div>
+<p id="relic-modal-desc">This is a description of the relic discovered during your virtual excavation process.</p>
+<div class="relic-catalog-code" id="relic-modal-code">CAT-ID: ARC-2026-X83</div>
+<button class="btn btn-primary" id="modal-ack">Catalog and Close</button>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-col footer-about">
+<h4>Archaios Institute</h4>
+<p>A digital heritage and active research institute dedicated to unearthing historical secrets and restoring architectural landmarks worldwide.</p>
+<div class="footer-socials">
+<a aria-label="Instagram" href="404.html">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><rect height="20" rx="5" ry="5" width="20" x="2" y="2"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+</a>
+<a aria-label="X" href="404.html">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg>
+</a>
+<a aria-label="LinkedIn" href="404.html">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect height="12" width="4" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+</a>
+<a aria-label="YouTube" href="404.html">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+</a>
+</div>
+</div>
+<div class="footer-col">
+<h4>Explore</h4>
+<ul class="footer-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About Us</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="demos.html">Interactive Demos</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h4>Resources</h4>
+<ul class="footer-links">
+<li><a href="blog.html">Journal</a></li>
+<li><a href="contact.html">Contact Us</a></li>
+<li><a href="login.html">Researcher Login</a></li>
+<li><a href="signup.html">Join Initiative</a></li>
+</ul>
+</div>
+<div class="footer-col footer-newsletter">
+<h4>Research Journal</h4>
+<p>Subscribe to receive quarterly field reports and excavation bulletins.</p>
+<form class="newsletter-form">
+<input class="newsletter-input" placeholder="researcher@university.edu" required="" type="email"/>
+<button class="newsletter-btn" type="submit">Join</button>
+</form>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© 2026 Archaios Institute. All rights reserved. Registered heritage organization.</p>
+</div>
+</div>
+</footer>
+<script src="js/main.js"></script>
+<!-- Dig Game JavaScript logic -->
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const GRID_SIZE = 6;
+      let digActions = 20;
+      let relicsFound = 0;
+      let sectorsCleared = 0;
+      let gridState = [];
+      let findingsList = [];
+
+      // Available Relic Types
+      const RELIC_TYPES = [
+        {
+          id: 'coin',
+          name: 'Roman Gold Aureus',
+          emoji: '🪙',
+          period: 'Imperial Roman Era (98 CE)',
+          desc: 'A gold coin depicting Emperor Trajan. Coins like this were often minted to celebrate military conquests and paid to Roman legionaries.',
+          code: 'ARC-ROM-A98'
+        },
+        {
+          id: 'pottery',
+          name: 'Terracotta Amphora Shard',
+          emoji: '<i class="fa-solid fa-vial"></i>',
+          period: 'Nabataean Kingdom (100 BCE)',
+          desc: 'A painted terracotta rim piece. Pottery styles from this era feature delicate, thin walls with botanical leaf and flower motifs.',
+          code: 'ARC-NAB-P10'
+        },
+        {
+          id: 'arrowhead',
+          name: 'Neolithic Obsidian Arrowhead',
+          emoji: '<i class="fa-solid fa-caret-up"></i>',
+          period: 'Late Neolithic (5000 BCE)',
+          desc: 'Crafted from volcanic glass, this blade is incredibly sharp. It was used by hunters before the advent of metal bronze tool forging.',
+          code: 'ARC-NEO-A50'
+        },
+        {
+          id: 'statue',
+          name: 'Bronze Figurine of Anubis',
+          emoji: '<i class="fa-solid fa-gem"></i>',
+          period: 'Late Dynastic Egypt (600 BCE)',
+          desc: 'A small votive figurine of the jackal-headed god of mummification. Used as an amulet to ensure safe passage in the afterlife.',
+          code: 'ARC-EGY-F06'
+        },
+        {
+          id: 'tablet',
+          name: 'Cuneiform Clay Tablet',
+          emoji: '<i class="fa-solid fa-scroll"></i>',
+          period: 'Neo-Babylonian (580 BCE)',
+          desc: 'A record fragment listing astronomical logs or tax inventories. Cuneiform was impressed into damp clay using reed styluses.',
+          code: 'ARC-BAB-C58'
+        },
+        {
+          id: 'ring',
+          name: 'Bronze Signet Ring',
+          emoji: '<i class="fa-solid fa-ring"></i>',
+          period: 'Byzantine Period (600 CE)',
+          desc: 'A bronze ring engraved with a Christian cross icon, used for pressing signet seals into hot wax envelopes and trade logs.',
+          code: 'ARC-BYZ-R60'
+        }
+      ];
+
+      const gridContainer = document.getElementById('dig-grid');
+      const digActionsEl = document.getElementById('dig-actions');
+      const relicsCountEl = document.getElementById('relics-count');
+      const sectorsClearedEl = document.getElementById('sectors-cleared');
+      const resetBtn = document.getElementById('reset-btn');
+      const inventoryListEl = document.getElementById('inventory-list');
+      const emptyInvEl = document.getElementById('empty-inventory');
+      
+      // Modal elements
+      const relicModal = document.getElementById('relic-modal');
+      const modalClose = document.getElementById('modal-close');
+      const modalAck = document.getElementById('modal-ack');
+      const modalIcon = document.getElementById('relic-modal-icon');
+      const modalTitle = document.getElementById('relic-modal-title');
+      const modalPeriod = document.getElementById('relic-modal-period');
+      const modalDesc = document.getElementById('relic-modal-desc');
+      const modalCode = document.getElementById('relic-modal-code');
+
+      // Initialize the site
+      function initGame() {
+        digActions = 20;
+        relicsFound = 0;
+        sectorsCleared = 0;
+        gridState = Array(GRID_SIZE * GRID_SIZE).fill(null).map(() => ({
+          clicks: 0,
+          relic: null,
+          obstacle: false,
+          revealed: false
+        }));
+        findingsList = [];
+
+        // Randomly place relics
+        const shuffledIndexes = Array.from({length: GRID_SIZE * GRID_SIZE}, (_, i) => i)
+          .sort(() => Math.random() - 0.5);
+        
+        // Place 6 relics
+        for (let i = 0; i < 6; i++) {
+          gridState[shuffledIndexes[i]].relic = RELIC_TYPES[i];
+        }
+
+        // Place 4 stone obstacles
+        for (let i = 6; i < 10; i++) {
+          gridState[shuffledIndexes[i]].obstacle = true;
+        }
+
+        renderGrid();
+        updateStats();
+        renderInventory();
+      }
+
+      function renderGrid() {
+        gridContainer.innerHTML = '';
+        gridState.forEach((cell, idx) => {
+          const gridCell = document.createElement('div');
+          gridCell.classList.add('grid-cell');
+          gridCell.dataset.idx = idx;
+
+          // Dirt layers container
+          const dirtEl = document.createElement('div');
+          dirtEl.classList.add('dirt-layer');
+          dirtEl.style.opacity = 1 - (cell.clicks * 0.33);
+
+          if (cell.clicks > 0) {
+            gridCell.classList.add('digging');
+          }
+
+          if (cell.revealed) {
+            gridCell.classList.add('cleared');
+            
+            if (cell.relic) {
+              const itemIcon = document.createElement('div');
+              itemIcon.classList.add('found-item-icon');
+              itemIcon.innerText = cell.relic.emoji;
+              gridCell.appendChild(itemIcon);
+              gridCell.classList.add('has-relic');
+            } else if (cell.obstacle) {
+              const itemIcon = document.createElement('div');
+              itemIcon.classList.add('found-item-icon');
+              itemIcon.innerText = '🪨';
+              gridCell.appendChild(itemIcon);
+              gridCell.classList.add('has-obstacle');
+            } else {
+              gridCell.classList.add('empty');
+            }
+          } else {
+            gridCell.appendChild(dirtEl);
+            // Label grid index (e.g., A1, B3)
+            const label = document.createElement('span');
+            label.classList.add('cell-label');
+            const rowLetter = String.fromCharCode(65 + Math.floor(idx / GRID_SIZE));
+            const colNum = (idx % GRID_SIZE) + 1;
+            label.innerText = `${rowLetter}${colNum}`;
+            gridCell.appendChild(label);
+          }
+
+          gridCell.addEventListener('click', () => handleCellClick(idx));
+          gridContainer.appendChild(gridCell);
+        });
+      }
+
+      function handleCellClick(idx) {
+        if (digActions <= 0) {
+          alert("Your equipment batteries are drained! Click 'Reset Site' to load fresh tools.");
+          return;
+        }
+
+        const cell = gridState[idx];
+        if (cell.revealed) return;
+
+        // Perform dig action
+        digActions--;
+        cell.clicks++;
+        
+        // Add particle brush effect
+        createDustParticles(idx);
+
+        if (cell.clicks >= 3) {
+          cell.revealed = true;
+          sectorsCleared++;
+          
+          if (cell.relic) {
+            relicsFound++;
+            findingsList.push(cell.relic);
+            showRelicModal(cell.relic);
+            saveToUserDashboard(cell.relic);
+          }
+        }
+
+        updateStats();
+        renderGrid();
+      }
+
+      function createDustParticles(idx) {
+        const cellEl = gridContainer.children[idx];
+        const rect = cellEl.getBoundingClientRect();
+        
+        for (let i = 0; i < 6; i++) {
+          const particle = document.createElement('div');
+          particle.classList.add('dust-particle');
+          particle.style.left = `${Math.random() * 80 + 10}%`;
+          particle.style.top = `${Math.random() * 80 + 10}%`;
+          particle.style.setProperty('--x', `${(Math.random() - 0.5) * 80}px`);
+          particle.style.setProperty('--y', `${(Math.random() - 0.5) * 80}px`);
+          
+          cellEl.appendChild(particle);
+          setTimeout(() => particle.remove(), 800);
+        }
+      }
+
+      function updateStats() {
+        digActionsEl.innerText = digActions;
+        relicsCountEl.innerText = `${relicsFound} / 6`;
+        sectorsClearedEl.innerText = sectorsCleared;
+        
+        if (digActions <= 0 && relicsFound < 6) {
+          setTimeout(() => {
+            alert("Excavation halted. Equipment battery drained. Reset to try again!");
+          }, 600);
+        }
+      }
+
+      function renderInventory() {
+        if (findingsList.length === 0) {
+          emptyInvEl.style.display = 'flex';
+          // Clear any existing list items
+          document.querySelectorAll('.inventory-item').forEach(el => el.remove());
+        } else {
+          emptyInvEl.style.display = 'none';
+          document.querySelectorAll('.inventory-item').forEach(el => el.remove());
+          
+          findingsList.forEach(relic => {
+            const item = document.createElement('div');
+            item.classList.add('inventory-item', 'glass-card');
+            item.innerHTML = `
+              <div class="inv-emoji">${relic.emoji}</div>
+              <div class="inv-details">
+                <h4>${relic.name}</h4>
+                <p>${relic.period}</p>
+              </div>
+            `;
+            item.addEventListener('click', () => showRelicModal(relic));
+            inventoryListEl.appendChild(item);
+          });
+        }
+      }
+
+      function showRelicModal(relic) {
+        modalIcon.innerText = relic.emoji;
+        modalTitle.innerText = relic.name;
+        modalPeriod.innerText = relic.period;
+        modalDesc.innerText = relic.desc;
+        modalCode.innerText = `CAT-ID: ${relic.code}`;
+        relicModal.classList.add('active');
+      }
+
+      function hideRelicModal() {
+        relicModal.classList.remove('active');
+        renderInventory();
+      }
+
+      function saveToUserDashboard(relic) {
+        // If a simulated user is logged in, append to their local cataloged list!
+        const currentUser = localStorage.getItem('currentUser');
+        if (currentUser) {
+          const user = JSON.parse(currentUser);
+          if (user.role === 'user') {
+            if (!user.savedArticles.includes(relic.name)) {
+              user.savedArticles.push(relic.name);
+              user.relicsCataloged = (user.relicsCataloged || 0) + 1;
+              localStorage.setItem('currentUser', JSON.stringify(user));
+              
+              // Sync in global users database too
+              const users = JSON.parse(localStorage.getItem('users'));
+              const userIdx = users.findIndex(u => u.email === user.email);
+              if (userIdx !== -1) {
+                users[userIdx] = user;
+                localStorage.setItem('users', JSON.stringify(users));
+              }
+            }
+          }
+        }
+      }
+
+      // Event Listeners
+      resetBtn.addEventListener('click', initGame);
+      modalClose.addEventListener('click', hideRelicModal);
+      modalAck.addEventListener('click', hideRelicModal);
+      
+      // Close modal on click outside card
+      relicModal.addEventListener('click', (e) => {
+        if (e.target === relicModal) hideRelicModal();
+      });
+
+      // Start the game
+      initGame();
+    });
+  </script>
+</body>
+</html>

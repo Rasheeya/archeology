@@ -1,13 +1,17 @@
 /* 404 Error Page Specific Styles */
+body {
+  height: 100vh;
+  overflow: hidden;
+}
 
 .error-section {
-  min-height: calc(100vh - var(--nav-height) - 300px);
+  height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 180px 2rem 140px 2rem;
+  padding: 2rem;
   position: relative;
   overflow: hidden;
   background-image: linear-gradient(rgba(11, 13, 16, 0.85), rgba(11, 13, 16, 0.95)), url('../assets/hero-bg.webp');

@@ -1,10 +1,11 @@
 /* Centered Authentication Section */
 .auth-section {
-  min-height: calc(100vh - var(--nav-height));
+  height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 80px 20px;
+  padding: 0 20px;
+  box-sizing: border-box;
   /* Ancient ruins background with dark overlay */
   background: linear-gradient(rgba(10, 12, 14, 0.85), rgba(10, 12, 14, 0.95)), 
               url('../assets/login-bg-custom.png') no-repeat center center/cover;
